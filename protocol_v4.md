@@ -73,7 +73,7 @@ flowchart TB
     S9b["9b. Pinned photograph:<br/>distance to every original<br/><b>P1S3b</b>"]
     S8 --> S9 --> S10 --> S9b
   end
-  subgraph D["D. Phase 1, all 2,000 originals"]
+  subgraph D["D. Analysis P1: error curves, all 2,000 originals"]
     direction LR
     S11["11. Describe distributions<br/>and the axis ceiling<br/><b>P1S4</b>"]
     S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
@@ -82,7 +82,7 @@ flowchart TB
     S15["15. Cell check<br/><b>P1S4</b>"]
     S11 --> S12 --> S13 --> S14 --> S15
   end
-  subgraph E["E. Phase 2, all 2,000 originals"]
+  subgraph E["E. Analysis P2: hash comparison, all 2,000 originals"]
     direction LR
     S16["16. Held-out validation<br/><i>not used for now</i>"]
     S17["17. Sweep 2,145<br/>threshold pairs"]
@@ -105,7 +105,7 @@ flowchart TB
   class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Phase1_Analysis, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## 1. Research questions
 
@@ -157,8 +157,8 @@ These statements apply to every result of the experiment.
 | Error measures | Per hash, for *t* = 0–64 bits with the rule "flag as altered if *d* > *t*": false positive rate, false negative rate, balanced error rate |
 | Reference points | τ_high and τ_low at 5%; equal-error point; minimum balanced error |
 | Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (descriptive) |
-| Phase 1 | Distributions, axis ceiling, separation (P0), error curves, reference points, uncertainty |
-| Phase 2 | Two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison |
+| Analysis P1: error curves | Distributions, axis ceiling, separation (P0), error curves, reference points, uncertainty |
+| Analysis P2: hash comparison | Two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison |
 
 ## 4. The 21 steps
 
@@ -180,13 +180,13 @@ Each step group is carried out by one script that reads only the output of the s
 | 9 | Distances to the original, and 2,000 unrelated reference pairs | P1S3 | Published, piloted, run on 2,000 originals |
 | 9b | Pinned reference photograph: its distance to every original | P1S3b | Written and tested; not yet run |
 | 10 | Sanity checks; counts per cell | P1S3 | Published, piloted, run on 2,000 originals |
-| **D. Phase 1, all originals** | | | |
+| **D. Analysis P1: error curves, all originals** | | | |
 | 11 | Describe the distance distributions and the axis ceiling | P1S4 | Written and tested; not yet run |
 | 12 | Separation (P0): Wilcoxon, AUC | P1S4 | Written and tested; not yet run |
 | 13 | Error curves: false positive, false negative and balanced error rates; reference points | P1S4 | Written and tested; not yet run |
 | 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written and tested; not yet run |
 | 15 | Cell check: error share per cell | P1S4 | Written and tested; not yet run |
-| **E. Phase 2, all originals** | | | |
+| **E. Analysis P2: hash comparison, all originals** | | | |
 | 16 | Held-out validation | — | Not used in this version |
 | 17 | Sweep all 2,145 (lower, upper) pairs | Analysis script | Not yet published |
 | 18 | Map: heatmaps, feasible region, trade-off front | Analysis script | Not yet published |
@@ -308,7 +308,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 
 **Minimum observations per cell.** A cell, or a subset of originals used for a paired comparison, needs at least **400 originals with a usable copy**; at the 5% reference rates that is at least 20 expected errors. Below that it is described only: no interval, no test, and no part in the averages. In the full run every cell meets this rule (the smallest, removal at 20%, has 864 originals).
 
-**Phase 1 (all originals)**
+**Analysis P1: error curves (all originals)**
 
 | Step | Method |
 | --- | --- |
@@ -319,7 +319,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | 14. Uncertainty | Reference points recomputed on each bootstrap resample (mode and 95% range); exact Clopper–Pearson interval per cell; beta-binomial fit (n = 64) as a smoothness check, both reported if they differ by more than one bit |
 | 15. Cell check | Per benign cell, the share above τ_high; per editing cell, the share at or below τ_low (or at distance 0 when τ_low is undefined); the worst cell is always reported |
 
-**Phase 2 (all originals)**
+**Analysis P2: hash comparison (all originals)**
 
 | Step | Method |
 | --- | --- |
@@ -339,7 +339,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S2 | [P1S2_Copy_Generator](https://github.com/jdelvalle10/P1S2_Copy_Generator) | 2.1.0 | `13a690b` | 4–7 | 8, offline |
 | P1S3 | [P1S3_Hash_Distances](https://github.com/jdelvalle10/P1S3_Hash_Distances) | 1.0.0 | `b73476d` | 8–10 | 23, offline |
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
-| P1S4 | [P1S4_Phase1_Analysis](https://github.com/jdelvalle10/P1S4_Phase1_Analysis) | 2.0.0 | not yet run | 11–15 | 40, offline |
+| P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1 | not yet run | 11–15 | 40, offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
@@ -348,13 +348,13 @@ All are open source under the MIT License. Version tags for the commits used in 
 ```
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r P1S1_COCO_Dataset_Retriever/requirements.txt -r P1S2_Copy_Generator/requirements.txt \
-            -r P1S3_Hash_Distances/requirements.txt -r P1S4_Phase1_Analysis/requirements.txt
+            -r P1S3_Hash_Distances/requirements.txt -r P1S4_Analysis_P1_Error_curves/requirements.txt
 python3 P1S1_COCO_Dataset_Retriever/generate_dataset.py -n 2000 --split trainval -o ./originals -y
 python3 P1S2_Copy_Generator/generate_copies.py --in ./originals --out ./copies
 python3 P1S3_Hash_Distances/hash_distances.py --in ./copies --out ./hashes --expect-scipy 1.18.1
 python3 P1S1_COCO_Dataset_Retriever/generate_dataset.py -n 2001 --split trainval -o ./pinned_selection -y
 python3 P1S3b_Pinned_Reference/pinned_reference.py --selection ./pinned_selection --step2 ./copies --step3 ./hashes --out ./pinned
-python3 P1S4_Phase1_Analysis/phase1_analysis.py --in ./hashes --pinned ./pinned --out ./phase1
+python3 P1S4_Analysis_P1_Error_curves/analysis_p1_error_curves.py --in ./hashes --pinned ./pinned --out ./analysis_p1
 ```
 
 **Records each step writes**
@@ -434,7 +434,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 4 | 1 Dec 2026 | All 2,000 originals in every analysis, no calibration/test split and no held-out validation for now; main result: false positive, false negative and balanced error rates against the decision distance, single threshold first; τ_high, τ_low, equal-error and minimum-BER points read from the curves; axis ceiling from 32 bits, unrelated pairs and one pinned photograph chosen by seed (new step 9b); at least 400 usable originals per cell; criteria table done; visual QA done; full run of steps 3–10 |
+| 4 | 1 Dec 2026 | The two parts of the analysis are named "Analysis P1: error curves" and "Analysis P2: hash comparison"; all 2,000 originals in every analysis, no calibration/test split and no held-out validation for now; main result: false positive, false negative and balanced error rates against the decision distance, single threshold first; τ_high, τ_low, equal-error and minimum-BER points read from the curves; axis ceiling from 32 bits, unrelated pairs and one pinned photograph chosen by seed (new step 9b); at least 400 usable originals per cell; criteria table done; visual QA done; full run of steps 3–10 |
 | 3 | 3 Nov 2026 | Generation parameters fixed after the pilot, including the inpainting radius and the removal size window applied after dilation; mask area defined as the edited area; comparisons between edit types paired; copy-move at 20% reported as a limitation; copies stored on disk and hashed after checksum verification; one script per step group with auditable records |
 | 2 | 29 Oct 2026 | Research questions P0 and Q1–Q4; every original receives every catalogue cell; 2,000 originals from COCO train + val; no compound transformations; partition per original; α = β = 5% |
 | 1 | Oct 2026 | One benign and one content-altering copy per original, 1,000 originals |
@@ -445,6 +445,6 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 - [x] Minimum number of observations for a cell to be analysed rather than only described (400 usable originals).
 - [x] Visual inspection of 50 contact sheets (step 7).
 - [x] Full run of steps 3–10 on 2,000 originals (section 8).
-- [ ] Pinned reference photograph (step 9b) and Phase 1 (steps 11–15): scripts written and tested; to be run.
-- [ ] Phase 2 script (steps 17–20).
+- [ ] Pinned reference photograph (step 9b) and Analysis P1, error curves (steps 11–15): scripts written and tested; to be run.
+- [ ] Analysis P2, hash comparison: script P1S5 (steps 17–20).
 - [ ] A later study varying the 5% reference rates.
