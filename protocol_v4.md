@@ -338,7 +338,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S1 | [P1S1_COCO_Dataset_Retriever](https://github.com/jdelvalle10/P1S1_COCO_Dataset_Retriever) | 1.1.0 | `96e21ba` | 3 | 49, offline |
 | P1S2 | [P1S2_Copy_Generator](https://github.com/jdelvalle10/P1S2_Copy_Generator) | 2.1.0 | `13a690b` | 4–7 | 8, offline |
 | P1S3 | [P1S3_Hash_Distances](https://github.com/jdelvalle10/P1S3_Hash_Distances) | 1.0.0 | `b73476d` | 8–10 | 23, offline |
-| P1S3b | P1S3b_Pinned_Reference (to be published) | 1.0.0 | not yet run | 9b | 17, offline |
+| P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
 | P1S4 | [P1S4_Thresholds-from_Calibration](https://github.com/jdelvalle10/P1S4_Thresholds-from_Calibration) | 2.0.0 | not yet run | 11–15 | 40, offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
