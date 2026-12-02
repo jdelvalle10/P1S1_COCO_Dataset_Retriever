@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4 · 1 December 2026 · Jose Luis del Valle
+Version 4.1 · 2 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -73,23 +73,23 @@ flowchart TB
     S9b["9b. Pinned photograph:<br/>distance to every original<br/><b>P1S3b</b>"]
     S8 --> S9 --> S10 --> S9b
   end
-  subgraph D["D. Analysis P1: error curves, all 2,000 originals"]
+  subgraph D["D. Analysis P1: axis ceiling, all 2,000 originals"]
     direction LR
-    S11["11. Describe distributions<br/>and the axis ceiling<br/><b>P1S4</b>"]
+    S11["11a. Axis ceiling: unrelated pairs,<br/>pinned photograph, 32 bits<br/><b>P1S4</b>"]
+  end
+  subgraph E["E. Analysis P2: error curves and hash comparison, all 2,000 originals"]
+    direction LR
+    S11b["11b. Describe the<br/>copy distances<br/><b>P1S4</b>"]
     S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
     S13["13. Error curves<br/>FPR, FNR, BER<br/>and reference points<br/><b>P1S4</b>"]
     S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
     S15["15. Cell check<br/><b>P1S4</b>"]
-    S11 --> S12 --> S13 --> S14 --> S15
-  end
-  subgraph E["E. Analysis P2: hash comparison, all 2,000 originals"]
-    direction LR
     S16["16. Held-out validation<br/><i>not used for now</i>"]
     S17["17. Sweep 2,145<br/>threshold pairs"]
     S18["18. Map: heatmaps,<br/>trade-off front"]
     S19["19. Break down by edit,<br/>area and cell"]
     S20["20. Compare hashes"]
-    S16 --> S17 --> S18 --> S19 --> S20
+    S11b --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S18 --> S19 --> S20
   end
   subgraph F["F. Report"]
     direction LR
@@ -100,14 +100,16 @@ flowchart TB
   classDef other fill:#cfe3f7,stroke:#0b5cad,color:#0b2a4a
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
-  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S12,S13,S14,S15 other
+  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S12,S13,S14,S15 other
   class S1,S2 manual
   class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## 1. Research questions
+
+P0 and Q1–Q4 are answered by Analysis P2 and the report (step 21). Analysis P1 has a narrower objective, set out after the table.
 
 | Code | Question |
 | --- | --- |
@@ -116,6 +118,14 @@ flowchart TB
 | Q2 | Which hash detects content-altering edits best? |
 | Q3 | Which hash offers the best operating point overall, taking all benign and all editing types together? |
 | Q4 | Exploratory: which image characteristics make detection harder? |
+
+**Objective of Analysis P1: the axis ceiling.** For each of aHash, dHash, pHash and wHash, Analysis P1 measures experimentally how far apart the hashes of two unrelated photographs are: the distance ceiling. It does not answer P0 or Q1–Q4. Its product is the measured ceiling per hash, reported next to the theoretical ceiling of 32 bits (the expected distance between a hash and an independent, uniformly random 64-bit hash):
+
+- the distribution of the 2,000 unrelated-pair distances: mean, median, IQR, 5th and 95th percentiles, minimum and maximum;
+- the spread over single references: for each original taken as the only reference, its mean distance to the other 1,999;
+- one illustrative line: the distances from the pinned photograph (section 6) to the 2,000 originals, with a table of one row per original giving its four hashes, the photograph's four hashes and the four distances.
+
+The measured ceiling and the theoretical 32 bits are drawn as reference lines on the plots of copy distances in Analysis P2. They show how close a copy's distance comes to that of an unrelated photograph. The ceiling is descriptive: it enters no error rate, threshold or statistical test.
 
 ## 2. Scope and limitations
 
@@ -156,9 +166,9 @@ These statements apply to every result of the experiment.
 | Data set | All 2,000 originals for every analysis. A 1,000 / 1,000 grouping made in step 4 keeps splice donors and reference pairs within a group; it takes no part in any result |
 | Error measures | Per hash, for *t* = 0–64 bits with the rule "flag as altered if *d* > *t*": false positive rate, false negative rate, balanced error rate |
 | Reference points | τ_high and τ_low at 5%; equal-error point; minimum balanced error |
-| Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (descriptive) |
-| Analysis P1: error curves | Distributions, axis ceiling, separation (P0), error curves, reference points, uncertainty |
-| Analysis P2: hash comparison | Two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison |
+| Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (illustrative). The product of Analysis P1 |
+| Analysis P1: axis ceiling | The measured distance between unrelated photographs per hash, next to the theoretical 32 bits (step 11a) |
+| Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, cell check (steps 11b–15); two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison (steps 17–20) |
 
 ## 4. The 21 steps
 
@@ -180,13 +190,14 @@ Each step group is carried out by one script that reads only the output of the s
 | 9 | Distances to the original, and 2,000 unrelated reference pairs | P1S3 | Published, piloted, run on 2,000 originals |
 | 9b | Pinned reference photograph: its distance to every original | P1S3b | Written and tested; not yet run |
 | 10 | Sanity checks; counts per cell | P1S3 | Published, piloted, run on 2,000 originals |
-| **D. Analysis P1: error curves, all originals** | | | |
-| 11 | Describe the distance distributions and the axis ceiling | P1S4 | Written and tested; not yet run |
+| **D. Analysis P1: axis ceiling, all originals** | | | |
+| 11a | Axis ceiling: the unrelated pairs and their single-reference spread; the pinned photograph, with the table per original; the theoretical 32 bits | P1S4 | Written and tested; not yet run |
+| **E. Analysis P2: error curves and hash comparison, all originals** | | | |
+| 11b | Describe the distributions of benign and altered copy distances, with the ceiling drawn as reference lines | P1S4 | Written and tested; not yet run |
 | 12 | Separation (P0): Wilcoxon, AUC | P1S4 | Written and tested; not yet run |
 | 13 | Error curves: false positive, false negative and balanced error rates; reference points | P1S4 | Written and tested; not yet run |
 | 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written and tested; not yet run |
 | 15 | Cell check: error share per cell | P1S4 | Written and tested; not yet run |
-| **E. Analysis P2: hash comparison, all originals** | | | |
 | 16 | Held-out validation | — | Not used in this version |
 | 17 | Sweep all 2,145 (lower, upper) pairs | Analysis script | Not yet published |
 | 18 | Map: heatmaps, feasible region, trade-off front | Analysis script | Not yet published |
@@ -297,32 +308,36 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | Equal-error point | *t* minimising \|FPR(*t*) − FNR(*t*)\| |
 | Minimum-BER point | *t* minimising BER(*t*); the same point as Youden's maximum of 1 − FPR − FNR |
 
-**Axis ceiling** (descriptive only)
+**Axis ceiling** (step 11a, the product of Analysis P1; descriptive only)
 
 | Line | Value |
 | --- | --- |
 | Theoretical | 32 bits: the expected distance between any hash and a uniformly random 64-bit reference |
 | Unrelated photographs | Distribution of the 2,000 reference pairs |
-| Pinned photograph | Distribution of the distances from the pinned photograph to every original |
+| Pinned photograph | Distribution of the distances from the pinned photograph to every original, with a table of one row per original: its four hashes, the photograph's four hashes and the four distances |
 | Its spread | For each original taken in turn as the only reference, the mean distance to all the others: how much a single-photograph ceiling depends on the photograph chosen |
+
+**Use of the ceiling.** The theoretical 32 bits and the measured ceiling are drawn as reference lines on the plots of copy distances in Analysis P2 (steps 11b and 13); they enter no error rate, threshold or statistical test.
 
 **Minimum observations per cell.** A cell, or a subset of originals used for a paired comparison, needs at least **400 originals with a usable copy**; at the 5% reference rates that is at least 20 expected errors. Below that it is described only: no interval, no test, and no part in the averages. In the full run every cell meets this rule (the smallest, removal at 20%, has 864 originals).
 
-**Analysis P1: error curves (all originals)**
+**Analysis P1: axis ceiling (all originals)**
 
 | Step | Method |
 | --- | --- |
-| 11. Typical distances and axis ceiling | Median, IQR, 5th and 95th percentiles of benign, altering, unrelated-pair and pinned-photograph distances, pooled and per cell; the axis-ceiling table; histograms and cumulative curves |
+| 11a. Axis ceiling | Per hash: the 2,000 unrelated-pair distances (mean, median, IQR, 5th and 95th percentiles, minimum, maximum); the spread of the single-reference means; the distances to the pinned photograph, with the table per original; the theoretical 32 bits. Reported as the axis-ceiling table above |
+
+**Analysis P2: error curves and hash comparison (all originals)**
+
+| Step | Method |
+| --- | --- |
+| 11b. Typical distances | Median, IQR, 5th and 95th percentiles of benign and altering distances, pooled and per cell; histograms and cumulative curves, with the axis ceiling of Analysis P1 drawn as reference lines |
 | 12a. Do edits move the hash more? (P0) | Per original, mean altering distance minus mean benign distance; one-sided Wilcoxon signed-rank test; Bonferroni level 0.05/4 |
 | 12b. How well do they separate? (P0) | AUC, pooled and per editing cell against all benign copies, with bootstrap intervals |
 | 13. Error curves | FPR, FNR and BER for *t* = 0–64, pooled and per cell, with bootstrap intervals; the four reference points |
 | 14. Uncertainty | Reference points recomputed on each bootstrap resample (mode and 95% range); exact Clopper–Pearson interval per cell; beta-binomial fit (n = 64) as a smoothness check, both reported if they differ by more than one bit |
 | 15. Cell check | Per benign cell, the share above τ_high; per editing cell, the share at or below τ_low (or at distance 0 when τ_low is undefined); the worst cell is always reported |
 
-**Analysis P2: hash comparison (all originals)**
-
-| Step | Method |
-| --- | --- |
 | 16. Validate | Not used in this version |
 | 17. Sweep | Secondary to the single-threshold curves. Every whole-bit pair with lower ≤ upper from 0 to 64 (2,145 pairs per hash): false negatives, false positives, escalation per class and overall |
 | 18. Map | Heatmaps over (lower, upper); feasible region (FPR ≤ 5% and FNR ≤ 5%); trade-off front |
@@ -339,9 +354,11 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S2 | [P1S2_Copy_Generator](https://github.com/jdelvalle10/P1S2_Copy_Generator) | 2.1.0 | `13a690b` | 4–7 | 8, offline |
 | P1S3 | [P1S3_Hash_Distances](https://github.com/jdelvalle10/P1S3_Hash_Distances) | 1.0.0 | `b73476d` | 8–10 | 23, offline |
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
-| P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1 | not yet run | 11–15 | 40, offline |
+| P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | not yet run | 11a–15 | 40 (2.0.1), 44 (2.1.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
+
+**P1S4 and the two analysis parts.** P1S4 keeps the names it had before version 4.1 (repository P1S4_Analysis_P1_Error_curves, script `analysis_p1_error_curves.py`, outputs `step11_*` to `step15_*`). It carries out step 11a (Analysis P1, axis ceiling) and steps 11b–15 (the error curves of Analysis P2). Analysis P1's outputs are `step11_ceiling.csv`, `step11a_ceiling_by_original.csv` and `.xlsx`, and the unrelated-pair and pinned-photograph rows of `step11_summary.csv` and `step11_distance_counts.csv`; every other output belongs to Analysis P2.
 
 **To reproduce the experiment** (Python 3.12, about 40 GB of free disk for 2,000 originals):
 
@@ -369,7 +386,8 @@ python3 P1S4_Analysis_P1_Error_curves/analysis_p1_error_curves.py --in ./hashes 
 | `qa/contact_<id>.png` | 7 | Original and all its copies, for the visual QA |
 | `hashes.csv`, `distances.csv`, `reference_pairs.csv`, `cell_counts.csv` | 8–10 | The four hashes of every stored image; every copy's distance to its original; the reference pairs; counts per cell |
 | `reference.png`, `pinned_reference.csv`, `pinned_distances.csv` | 9b | The pinned photograph, its record and hashes, and its distance to every original |
-| `reference_points.json`, `step11_*` … `step15_*`, `figures/` | 11–15 | Summaries, axis ceiling, separation tests, error curves with intervals, reference points, bootstrap, beta-binomial fit, cell check, figures |
+| `step11a_ceiling_by_original.csv`, `.xlsx` | 11a | One row per original: its four hashes, the pinned photograph's four hashes and the four distances |
+| `reference_points.json`, `step11_*` … `step15_*`, `figures/` | 11a–15 | Summaries, axis ceiling, separation tests, error curves with intervals, reference points, bootstrap, beta-binomial fit, cell check, figures |
 
 **Reproducibility rules**
 
@@ -434,6 +452,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.1 | 2 Dec 2026 | Analysis P1 is the axis ceiling (step 11a): the measured distance between unrelated photographs per hash, reported with the theoretical 32 bits and drawn as reference lines on the plots of copy distances; it does not answer P0 or Q1–Q4. The error curves (steps 11b–15) move to Analysis P2, now "error curves and hash comparison"; step numbers kept, step 11 split into 11a and 11b. New table per original (P1S4 2.1.0). No parameter, data or result changes |
 | 4 | 1 Dec 2026 | The two parts of the analysis are named "Analysis P1: error curves" and "Analysis P2: hash comparison"; all 2,000 originals in every analysis, no calibration/test split and no held-out validation for now; main result: false positive, false negative and balanced error rates against the decision distance, single threshold first; τ_high, τ_low, equal-error and minimum-BER points read from the curves; axis ceiling from 32 bits, unrelated pairs and one pinned photograph chosen by seed (new step 9b); at least 400 usable originals per cell; criteria table done; visual QA done; full run of steps 3–10 |
 | 3 | 3 Nov 2026 | Generation parameters fixed after the pilot, including the inpainting radius and the removal size window applied after dilation; mask area defined as the edited area; comparisons between edit types paired; copy-move at 20% reported as a limitation; copies stored on disk and hashed after checksum verification; one script per step group with auditable records |
 | 2 | 29 Oct 2026 | Research questions P0 and Q1–Q4; every original receives every catalogue cell; 2,000 originals from COCO train + val; no compound transformations; partition per original; α = β = 5% |
@@ -445,6 +464,6 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 - [x] Minimum number of observations for a cell to be analysed rather than only described (400 usable originals).
 - [x] Visual inspection of 50 contact sheets (step 7).
 - [x] Full run of steps 3–10 on 2,000 originals (section 8).
-- [ ] Pinned reference photograph (step 9b) and Analysis P1, error curves (steps 11–15): scripts written and tested; to be run.
+- [ ] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15): scripts written and tested; to be run.
 - [ ] Analysis P2, hash comparison: script P1S5 (steps 17–20).
 - [ ] A later study varying the 5% reference rates.
