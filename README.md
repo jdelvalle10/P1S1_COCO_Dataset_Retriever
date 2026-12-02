@@ -43,23 +43,23 @@ flowchart TB
     S9b["9b. Pinned photograph:<br/>distance to every original<br/><b>P1S3b</b>"]
     S8 --> S9 --> S10 --> S9b
   end
-  subgraph D["D. Analysis P1: error curves, all 2,000 originals"]
+  subgraph D["D. Analysis P1: axis ceiling, all 2,000 originals"]
     direction LR
-    S11["11. Describe distributions<br/>and the axis ceiling<br/><b>P1S4</b>"]
+    S11["11a. Axis ceiling: unrelated pairs,<br/>pinned photograph, 32 bits<br/><b>P1S4</b>"]
+  end
+  subgraph E["E. Analysis P2: error curves and hash comparison, all 2,000 originals"]
+    direction LR
+    S11b["11b. Describe the<br/>copy distances<br/><b>P1S4</b>"]
     S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
     S13["13. Error curves<br/>FPR, FNR, BER<br/>and reference points<br/><b>P1S4</b>"]
     S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
     S15["15. Cell check<br/><b>P1S4</b>"]
-    S11 --> S12 --> S13 --> S14 --> S15
-  end
-  subgraph E["E. Analysis P2: hash comparison, all 2,000 originals"]
-    direction LR
     S16["16. Held-out validation<br/><i>not used for now</i>"]
     S17["17. Sweep 2,145<br/>threshold pairs"]
     S18["18. Map: heatmaps,<br/>trade-off front"]
     S19["19. Break down by edit,<br/>area and cell"]
     S20["20. Compare hashes"]
-    S16 --> S17 --> S18 --> S19 --> S20
+    S11b --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S18 --> S19 --> S20
   end
   subgraph F["F. Report"]
     direction LR
@@ -71,12 +71,12 @@ flowchart TB
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
   class S3 this
-  class S4,S5,S6,S7,S8,S9,S10,S9b,S11,S12,S13,S14,S15 other
+  class S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S12,S13,S14,S15 other
   class S1,S2 manual
   class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Dark blue:** this repository (P1S1), protocol step 3. **Light blue:** the other finished scripts (P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Dark blue:** this repository (P1S1), protocol step 3. **Light blue:** the other finished scripts (P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## Usage
 
