@@ -81,6 +81,7 @@ flowchart TB
     direction LR
     S11b["11b. Describe the<br/>copy distances<br/><b>P1S4</b>"]
     S11c["11c. Benign transformations<br/>per original: hashes, distance<br/>to original and to reference<br/><b>P1S4b</b>"]
+    S11d["11d. Content-altering<br/>transformations per original:<br/>same, plus mask share<br/><b>P1S4b</b>"]
     S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
     S13["13. Error curves<br/>FPR, FNR, BER<br/>and reference points<br/><b>P1S4</b>"]
     S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
@@ -90,7 +91,7 @@ flowchart TB
     S18["18. Map: heatmaps,<br/>trade-off front"]
     S19["19. Break down by edit,<br/>area and cell"]
     S20["20. Compare hashes"]
-    S11b --> S11c --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S18 --> S19 --> S20
+    S11b --> S11c --> S11d --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S18 --> S19 --> S20
   end
   subgraph F["F. Report"]
     direction LR
@@ -101,12 +102,12 @@ flowchart TB
   classDef other fill:#cfe3f7,stroke:#0b5cad,color:#0b2a4a
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
-  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S12,S13,S14,S15 other
+  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S11d,S12,S13,S14,S15 other
   class S1,S2 manual
   class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, step 11c). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## 1. Research questions
 
@@ -169,7 +170,7 @@ These statements apply to every result of the experiment.
 | Reference points | τ_high and τ_low at 5%; equal-error point; minimum balanced error |
 | Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (illustrative). The product of Analysis P1 |
 | Analysis P1: axis ceiling | The measured distance between unrelated photographs per hash, next to the theoretical 32 bits (step 11a) |
-| Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, benign transformations per original (step 11c), cell check (steps 11b–15); two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison (steps 17–20) |
+| Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, benign and content-altering transformations per original (steps 11c and 11d), cell check (steps 11b–15); two-threshold sweep of all 2,145 (lower, upper) pairs, breakdowns, hash comparison (steps 17–20) |
 
 ## 4. The 21 steps
 
@@ -196,6 +197,7 @@ Each step group is carried out by one script that reads only the output of the s
 | **E. Analysis P2: error curves and hash comparison, all originals** | | | |
 | 11b | Describe the distributions of benign and altered copy distances, with the ceiling drawn as reference lines | P1S4 | Written and tested; not yet run |
 | 11c | Benign transformations per original: each benign copy's hash, its distance to the original and its distance to the pinned photograph, per hash | P1S4b | Written and tested; not yet run |
+| 11d | Content-altering transformations per original: each edited copy's hash, its measured mask share, its distance to the original and its distance to the pinned photograph, per hash; n/a where the protocol could not make the copy | P1S4b | Written and tested; not yet run |
 | 12 | Separation (P0): Wilcoxon, AUC | P1S4 | Written and tested; not yet run |
 | 13 | Error curves: false positive, false negative and balanced error rates; reference points | P1S4 | Written and tested; not yet run |
 | 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written and tested; not yet run |
@@ -335,6 +337,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | --- | --- |
 | 11b. Typical distances | Median, IQR, 5th and 95th percentiles of benign and altering distances, pooled and per cell; histograms and cumulative curves, with the axis ceiling of Analysis P1 drawn as reference lines |
 | 11c. Benign transformations | One table per hash, one row per original: the original's hash and its distance to the pinned photograph; then, for each of the 24 benign cells, the copy's hash, its distance to the original (recomputed from the hashes and required to equal step 3's record) and its distance to the pinned photograph. It shows whether a benign copy stays as far from an unrelated photograph as its original does. Descriptive: it enters no error rate, threshold or test |
+| 11d. Content-altering transformations | The same table as 11c for each of the 15 editing cells (splice, removal, copy-move at 1, 2, 5, 10, 20%), with the copy's measured mask share (from step 3's `distances.csv`, the area the analysis uses) after its hash; n/a in the four columns of a copy the protocol could not make. It shows whether an edited copy moves toward or away from an unrelated photograph; the change is bounded by the copy's distance to its original (triangle inequality). Descriptive: it enters no error rate, threshold or test |
 | 12a. Do edits move the hash more? (P0) | Per original, mean altering distance minus mean benign distance; one-sided Wilcoxon signed-rank test; Bonferroni level 0.05/4 |
 | 12b. How well do they separate? (P0) | AUC, pooled and per editing cell against all benign copies, with bootstrap intervals |
 | 13. Error curves | FPR, FNR and BER for *t* = 0–64, pooled and per cell, with bootstrap intervals; the four reference points |
@@ -358,11 +361,11 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S3 | [P1S3_Hash_Distances](https://github.com/jdelvalle10/P1S3_Hash_Distances) | 1.0.0 | `b73476d` | 8–10 | 23, offline |
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
 | P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | not yet run | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
-| P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.0.0 (Python standard library only) | not yet run | 11c | 18, offline |
+| P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | not yet run | 11c, 11d | 22, offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
-**P1S4 and the two analysis parts.** P1S4 keeps the names it had before version 4.1 (repository P1S4_Analysis_P1_Error_curves, script `analysis_p1_error_curves.py`, outputs `step11_*` to `step15_*`). It carries out step 11a (Analysis P1, axis ceiling) and steps 11b and 12–15 (the error curves of Analysis P2). Step 11c is carried out by P1S4b, which reads the same two inputs (P1S3 and P1S3b). Analysis P1's outputs are `step11_ceiling.csv`, `step11a_ceiling_by_original.csv` and `.xlsx`, and the unrelated-pair and pinned-photograph rows of `step11_summary.csv` and `step11_distance_counts.csv`; every other output belongs to Analysis P2.
+**P1S4 and the two analysis parts.** P1S4 keeps the names it had before version 4.1 (repository P1S4_Analysis_P1_Error_curves, script `analysis_p1_error_curves.py`, outputs `step11_*` to `step15_*`). It carries out step 11a (Analysis P1, axis ceiling) and steps 11b and 12–15 (the error curves of Analysis P2). Steps 11c and 11d are carried out by P1S4b, which reads the same two inputs (P1S3 and P1S3b). Analysis P1's outputs are `step11_ceiling.csv`, `step11a_ceiling_by_original.csv` and `.xlsx`, and the unrelated-pair and pinned-photograph rows of `step11_summary.csv` and `step11_distance_counts.csv`; every other output belongs to Analysis P2.
 
 **To reproduce the experiment** (Python 3.12, about 40 GB of free disk for 2,000 originals):
 
@@ -392,6 +395,7 @@ python3 P1S4_Analysis_P1_Error_curves/analysis_p1_error_curves.py --in ./hashes 
 | `reference.png`, `pinned_reference.csv`, `pinned_distances.csv` | 9b | The pinned photograph, its record and hashes, and its distance to every original |
 | `step11a_ceiling_by_original.csv`, `.xlsx` | 11a | One row per original: its four hashes, the pinned photograph's four hashes and the four distances |
 | `benign_transformation_analysis_<hash>.csv`, `benign_transformation_analysis.xlsx` | 11c | One table per hash (one sheet each), one row per original: its hash and distance to the pinned photograph; per benign cell, the copy's hash, its distance to the original and to the pinned photograph |
+| `altering_transformation_analysis_<hash>.csv`, `altering_transformation_analysis.xlsx` | 11d | Step 11c's layout for the 15 editing cells, with each copy's measured mask share after its hash; n/a where the copy was not made |
 | `reference_points.json`, `step11_*` … `step15_*`, `figures/` | 11a, 11b, 12–15 | Summaries, axis ceiling, separation tests, error curves with intervals, reference points, bootstrap, beta-binomial fit, cell check, figures |
 
 **Reproducibility rules**
@@ -457,7 +461,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 4.1 | 2 Dec 2026 | Analysis P1 is the axis ceiling (step 11a): the measured distance between unrelated photographs per hash, reported with the theoretical 32 bits and drawn as reference lines on the plots of copy distances; it does not answer P0 or Q1–Q4. The error curves (steps 11b–15) move to Analysis P2, now "error curves and hash comparison"; step numbers kept, step 11 split into 11a and 11b. New table per original (P1S4 2.1.0). New step 11c in Analysis P2: benign transformation analysis (script P1S4b), with each benign copy's distance to the pinned photograph as a new descriptive measurement. No parameter, data or result changes |
+| 4.1 | 2 Dec 2026 | Analysis P1 is the axis ceiling (step 11a): the measured distance between unrelated photographs per hash, reported with the theoretical 32 bits and drawn as reference lines on the plots of copy distances; it does not answer P0 or Q1–Q4. The error curves (steps 11b–15) move to Analysis P2, now "error curves and hash comparison"; step numbers kept, step 11 split into 11a and 11b. New table per original (P1S4 2.1.0). New step 11c in Analysis P2: benign transformation analysis (script P1S4b), with each benign copy's distance to the pinned photograph as a new descriptive measurement. New step 11d: the same table for the 15 editing cells, with each copy's measured mask share; copies not made show n/a (P1S4b 1.1.0). No parameter, data or result changes |
 | 4 | 1 Dec 2026 | The two parts of the analysis are named "Analysis P1: error curves" and "Analysis P2: hash comparison"; all 2,000 originals in every analysis, no calibration/test split and no held-out validation for now; main result: false positive, false negative and balanced error rates against the decision distance, single threshold first; τ_high, τ_low, equal-error and minimum-BER points read from the curves; axis ceiling from 32 bits, unrelated pairs and one pinned photograph chosen by seed (new step 9b); at least 400 usable originals per cell; criteria table done; visual QA done; full run of steps 3–10 |
 | 3 | 3 Nov 2026 | Generation parameters fixed after the pilot, including the inpainting radius and the removal size window applied after dilation; mask area defined as the edited area; comparisons between edit types paired; copy-move at 20% reported as a limitation; copies stored on disk and hashed after checksum verification; one script per step group with auditable records |
 | 2 | 29 Oct 2026 | Research questions P0 and Q1–Q4; every original receives every catalogue cell; 2,000 originals from COCO train + val; no compound transformations; partition per original; α = β = 5% |
@@ -469,6 +473,6 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 - [x] Minimum number of observations for a cell to be analysed rather than only described (400 usable originals).
 - [x] Visual inspection of 50 contact sheets (step 7).
 - [x] Full run of steps 3–10 on 2,000 originals (section 8).
-- [ ] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15), and the benign transformation analysis (step 11c): scripts written and tested; to be run.
+- [ ] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15), and the benign and content-altering transformation analyses (steps 11c and 11d): scripts written and tested; to be run.
 - [ ] Analysis P2, hash comparison: script P1S5 (steps 17–20).
 - [ ] A later study varying the 5% reference rates.
