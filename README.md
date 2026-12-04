@@ -16,7 +16,7 @@ script (step 3); the protocol is the single source of truth for everything else.
 ## Where this script sits in the experiment
 
 P1S1 carries out step 3: it selects the 2,000 originals that the later steps copy, hash and analyse.
-Each script reads only the output of the scripts before it (protocol v4.2, 3 December 2026).
+Each script reads only the output of the scripts before it (protocol v4.3, 4 December 2026).
 
 ```mermaid
 flowchart TB
@@ -57,7 +57,7 @@ flowchart TB
     S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
     S15["15. Cell check<br/><b>P1S4</b>"]
     S16["16. Held-out validation<br/><i>not used for now</i>"]
-    S17["17. Error rates against t,<br/>four hashes together;<br/>FNR against FPR<br/><b>P1S5</b>"]
+    S17["17. Error rates against t,<br/>four hashes together;<br/>FNR against FPR;<br/>τ_high with and<br/>without rotations<br/><b>P1S5</b>"]
     S19["19. Break down by edit,<br/>area and cell<br/><b>P1S5</b><br/><i>Q4 not yet</i>"]
     S20["20. Compare hashes<br/>(paired)<br/><b>P1S5</b>"]
     S11b --> S11c --> S11d --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S19 --> S20
