@@ -190,18 +190,18 @@ Each step group is carried out by one script that reads only the output of the s
 | **C. Hash and measure** | | | |
 | 8 | Hash every original and copy with the four hashes | P1S3 | Published, piloted, run on 2,000 originals |
 | 9 | Distances to the original, and 2,000 unrelated reference pairs | P1S3 | Published, piloted, run on 2,000 originals |
-| 9b | Pinned reference photograph: its distance to every original | P1S3b | Written and tested; not yet run |
+| 9b | Pinned reference photograph: its distance to every original | P1S3b | Written, tested, run on 2,000 originals (1 December 2026) |
 | 10 | Sanity checks; counts per cell | P1S3 | Published, piloted, run on 2,000 originals |
 | **D. Analysis P1: axis ceiling, all originals** | | | |
-| 11a | Axis ceiling: the unrelated pairs and their single-reference spread; the pinned photograph, with the table per original; the theoretical 32 bits | P1S4 | Written and tested; not yet run |
+| 11a | Axis ceiling: the unrelated pairs and their single-reference spread; the pinned photograph, with the table per original; the theoretical 32 bits | P1S4 | Written, tested, run on 2,000 originals (1 December 2026; the table per original, 2 December 2026) |
 | **E. Analysis P2: error curves and hash comparison, all originals** | | | |
-| 11b | Describe the distributions of benign and altered copy distances, with the ceiling drawn as reference lines | P1S4 | Written and tested; not yet run |
-| 11c | Benign transformations per original: each benign copy's hash, its distance to the original and its distance to the pinned photograph, per hash | P1S4b | Written and tested; not yet run |
-| 11d | Content-altering transformations per original: each edited copy's hash, its measured mask share, its distance to the original and its distance to the pinned photograph, per hash; n/a where the protocol could not make the copy | P1S4b | Written and tested; not yet run |
-| 12 | Separation (P0): Wilcoxon, AUC | P1S4 | Written and tested; not yet run |
-| 13 | Error curves: false positive, false negative and balanced error rates; reference points | P1S4 | Written and tested; not yet run |
-| 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written and tested; not yet run |
-| 15 | Cell check: error share per cell | P1S4 | Written and tested; not yet run |
+| 11b | Describe the distributions of benign and altered copy distances, with the ceiling drawn as reference lines | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
+| 11c | Benign transformations per original: each benign copy's hash, its distance to the original and its distance to the pinned photograph, per hash | P1S4b | Written, tested, run on 2,000 originals (2 December 2026) |
+| 11d | Content-altering transformations per original: each edited copy's hash, its measured mask share, its distance to the original and its distance to the pinned photograph, per hash; n/a where the protocol could not make the copy | P1S4b | Written, tested, run on 2,000 originals (2 December 2026) |
+| 12 | Separation (P0): Wilcoxon, AUC | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
+| 13 | Error curves: false positive, false negative and balanced error rates; reference points | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
+| 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
+| 15 | Cell check: error share per cell | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
 | 16 | Held-out validation | — | Not used in this version |
 | 17 | Error rates against *t*, the four hashes together: false positive and false negative rates side by side; the curves with the axis ceiling; false negatives against false positives; both reference thresholds, τ_high and τ_high without rotations | P1S5 | Written, tested, run on 2,000 originals |
 | 17b | FNR against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%: the threshold τ(α), and the FNR and detection of all edits and of each edit type, in two views (24 benign cells; 21 without rotations), per cell, paired differences, and the floor FNR(0) and FPR(0) (version 4.5) | P1S5 | Written (1.2.0), 39 offline tests; run on 2,000 originals |
@@ -376,9 +376,9 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S1 | [P1S1_COCO_Dataset_Retriever](https://github.com/jdelvalle10/P1S1_COCO_Dataset_Retriever) | 1.1.0 | `96e21ba` | 3 | 49, offline |
 | P1S2 | [P1S2_Copy_Generator](https://github.com/jdelvalle10/P1S2_Copy_Generator) | 2.1.0 | `13a690b` | 4–7 | 8, offline |
 | P1S3 | [P1S3_Hash_Distances](https://github.com/jdelvalle10/P1S3_Hash_Distances) | 1.0.0 | `b73476d` | 8–10 | 23, offline |
-| P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
-| P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | not yet run | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
-| P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | not yet run | 11c, 11d | 22, offline |
+| P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | `cd5ee44` | 9b | 17, offline |
+| P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | `08eb669` (2.0.1, run 1 December 2026); 2.1.0 merged as `c986977`, run 2 December 2026 from `ae8a191` | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
+| P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | `13ee332` (1.0.0); 1.1.0 merged as `c3cbefc`, run 2 December 2026 from `ade3b84` | 11c, 11d | 22, offline |
 | P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit | `8f624bc` (1.2.0) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
@@ -503,6 +503,6 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 - [x] Minimum number of observations for a cell to be analysed rather than only described (400 usable originals).
 - [x] Visual inspection of 50 contact sheets (step 7).
 - [x] Full run of steps 3–10 on 2,000 originals (section 8).
-- [ ] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15), and the benign and content-altering transformation analyses (steps 11c and 11d): scripts written and tested; to be run.
-- [ ] Analysis P2, hash comparison: script P1S5 (steps 17, 17b, 19 and 20; 1.2.0 adds step 17b) written, tested and run on 2,000 originals. Q4's image characteristics: a separate step, to be written.
+- [x] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15), and the benign and content-altering transformation analyses (steps 11c and 11d): written, tested and run on 2,000 originals (1 and 2 December 2026).
+- [x] Analysis P2, hash comparison: script P1S5 (steps 17, 17b, 19 and 20; 1.2.0 adds step 17b) written, tested and run on 2,000 originals. Q4's image characteristics: a separate step, to be written.
 - [ ] The β part of the study varying the reference rates (the α part is step 17b).
