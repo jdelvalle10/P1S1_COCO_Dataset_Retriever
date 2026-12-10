@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.3 · 4 December 2026 · Jose Luis del Valle
+Version 4.5 · 10 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -88,9 +88,10 @@ flowchart TB
     S15["15. Cell check<br/><b>P1S4</b>"]
     S16["16. Held-out validation<br/><i>not used for now</i>"]
     S17["17. Error rates against t,<br/>four hashes together;<br/>FNR against FPR;<br/>τ_high with and<br/>without rotations<br/><b>P1S5</b>"]
+    S17b["17b. FNR against the<br/>false-alarm budget α<br/><b>P1S5</b>"]
     S19["19. Break down by edit,<br/>area and cell<br/><b>P1S5</b><br/><i>Q4 not yet</i>"]
     S20["20. Compare hashes<br/>(paired)<br/><b>P1S5</b>"]
-    S11b --> S11c --> S11d --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S19 --> S20
+    S11b --> S11c --> S11d --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S17b --> S19 --> S20
   end
   subgraph F["F. Report"]
     direction LR
@@ -101,12 +102,12 @@ flowchart TB
   classDef other fill:#cfe3f7,stroke:#0b5cad,color:#0b2a4a
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
-  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S11d,S12,S13,S14,S15,S17,S19,S20 other
+  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S11d,S12,S13,S14,S15,S17,S17b,S19,S20 other
   class S1,S2 manual
   class S16,S21 pending
 ```
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 19 and 20). Step 18 was dropped in version 4.2. **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 17b, 19 and 20). Step 18 was dropped in version 4.2. **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## 1. Research questions
 
@@ -169,7 +170,7 @@ These statements apply to every result of the experiment.
 | Reference points | τ_high and τ_low at 5%; equal-error point; minimum balanced error |
 | Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (illustrative). The product of Analysis P1 |
 | Analysis P1: axis ceiling | The measured distance between unrelated photographs per hash, next to the theoretical 32 bits (step 11a) |
-| Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, benign and content-altering transformations per original (steps 11c and 11d), cell check (steps 11b–15); the four hashes' error rates against *t* side by side, breakdowns, hash comparison (steps 17, 19 and 20) |
+| Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, benign and content-altering transformations per original (steps 11c and 11d), cell check (steps 11b–15); the four hashes' error rates against *t* side by side, the FNR against the false-alarm budget α (step 17b), breakdowns, hash comparison (steps 17, 17b, 19 and 20) |
 
 ## 4. The 21 steps
 
@@ -202,10 +203,11 @@ Each step group is carried out by one script that reads only the output of the s
 | 14 | Uncertainty: bootstrap intervals and ranges, exact intervals, beta-binomial fit | P1S4 | Written and tested; not yet run |
 | 15 | Cell check: error share per cell | P1S4 | Written and tested; not yet run |
 | 16 | Held-out validation | — | Not used in this version |
-| 17 | Error rates against *t*, the four hashes together: false positive and false negative rates side by side; the curves with the axis ceiling; false negatives against false positives; both reference thresholds, τ_high and τ_high without rotations | P1S5 | Written and tested; not yet run |
+| 17 | Error rates against *t*, the four hashes together: false positive and false negative rates side by side; the curves with the axis ceiling; false negatives against false positives; both reference thresholds, τ_high and τ_high without rotations | P1S5 | Written, tested, run on 2,000 originals |
+| 17b | FNR against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%: the threshold τ(α), and the FNR and detection of all edits and of each edit type, in two views (24 benign cells; 21 without rotations), per cell, paired differences, and the floor FNR(0) and FPR(0) (version 4.5) | P1S5 | Written (1.2.0), 39 offline tests; run on 2,000 originals |
 | 18 | Map of the two-threshold sweep | — | Dropped in version 4.2, with the sweep |
-| 19 | Break down by edit type and mask area, by benign cell; image characteristics (Q4), computed by a separate step | P1S5 (Q4: a separate step) | Written and tested without Q4; not yet run |
-| 20 | Compare the hashes (paired) | P1S5 | Written and tested; not yet run |
+| 19 | Break down by edit type and mask area, by benign cell; image characteristics (Q4), computed by a separate step | P1S5 (Q4: a separate step) | Written and tested without Q4; run on 2,000 originals (Q4 not yet) |
+| 20 | Compare the hashes (paired) | P1S5 | Written, tested, run on 2,000 originals |
 | **F. Report** | | | |
 | 21 | Report per hash; answers to P0 and Q1–Q4; limitations (section 2) | Article | Not started |
 
@@ -290,7 +292,7 @@ wHash's `image_scale` is fixed at 128: the library default follows each image's 
 
 ## 7. Analysis
 
-Every analysis uses all 2,000 originals, and every bootstrap resamples whole originals (2,000 resamples). No held-out validation is used in this version. The 5% reference rates (α for false positives, β for false negatives) define two of the reference points; a later study will vary them.
+Every analysis uses all 2,000 originals, and every bootstrap resamples whole originals (2,000 resamples). No held-out validation is used in this version. The 5% reference rates (α for false positives, β for false negatives) define two of the reference points. A study of how the results change with them is planned: its α part is step 17b (version 4.5), with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%; its β part is not started.
 
 **Error measures** (per hash; positive = altered copy; rule: flag as altered if *d* > *t*; *t* = 0, 1, …, 64 bits)
 
@@ -345,23 +347,25 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 
 | 16. Validate | Not used in this version |
 | 17. Error rates against *t*, four hashes | FPR and FNR for *t* = 0–64, with the definitions and bootstrap intervals of step 13, for the four hashes side by side: one table (one row per *t*), one figure of the curves (with each hash's τ_high, the 5% line and the axis ceiling), and one figure of FNR against FPR (one curve per hash), which compares the hashes at equal false-alarm levels. From version 4.3 the figures also mark τ_high without rotations, and a figure per hash draws FPR with and without the rotation cells, FNR and both thresholds as reference lines |
+| 17b. FNR against the false-alarm budget α (version 4.5) | α in the grid 1, 2, 5, 10, 20, 30, 40 and 50%, fixed before the step was run. For each α, τ(α) = the smallest *t* with FPR(*t*) ≤ α, the FPR taken over all 24 benign cells and over the 21 cells without rotations. At each τ(α): FNR and detection (1 − FNR) of all edits and of each edit type (splice, removal, copy-move: equal-weight mean of its 5 cells), with 95% bootstrap intervals (τ(α) held fixed); the share flagged per cell with exact intervals; the paired differences between the hashes (Holm over the 6 pairs); the floor FNR(0) and FPR(0). Curves for α = 0–95% in steps of 0.1% are drawn from the same definitions, one figure per scope. At α = 5% every result must equal step 20's. Detection and FNR are the headline; FPR is reported with them as their cost |
 | 18. Map | Dropped in version 4.2, with the two-threshold sweep of the 2,145 (lower, upper) pairs; the FNR-against-FPR figure of step 17 shows the trade-off between the two errors |
-| 19. Break down | Detection by edit type and **mask area**, with a logistic fit of detection on log(area) giving the area flagged 90% of the time; false positives by benign cell. A copy counts as detected when its distance exceeds its hash's own τ_high, so the hashes are compared at the same false-alarm budget; the flag rates per cell are also given at τ_high without rotations (version 4.3); the three edit types are also compared on the originals that have all three copies. Q4: logistic regression of each outcome on image characteristics (object count, largest-object share, Canny edge density, grey-level entropy, mean luminance, RMS contrast), standard errors clustered by original, Holm correction; exploratory; the image characteristics are computed by a separate step |
-| 20. Compare hashes | Paired, since the same originals go through every hash: paired bootstrap of differences in detection at each hash's τ_high and in AUC (Holm over 6 pairs); per cell, Cochran's Q across hashes and McNemar per pair (Holm). From version 4.3 the detection and its paired differences are also given at τ_high without rotations |
+| 19. Break down | Detection by edit type and **mask area**, read from the flag rate of each editing cell at its five target areas (a logistic fit of detection on the mask share, and the area detected 90% of the time, were dropped in version 4.4); false positives by benign cell. A copy counts as detected when its distance exceeds its hash's own τ_high, so the hashes are compared at the same false-alarm budget; the flag rates per cell are also given at τ_high without rotations (version 4.3); the three edit types are also compared on the originals that have all three copies. Q4: logistic regression of each outcome on image characteristics (object count, largest-object share, Canny edge density, grey-level entropy, mean luminance, RMS contrast), standard errors clustered by original, Holm correction; exploratory; the image characteristics are computed by a separate step |
+| 20. Compare hashes | Paired, since the same originals go through every hash: paired bootstrap of differences in detection at each hash's τ_high and in AUC (Holm over 6 pairs); per cell, McNemar per pair (Holm); Cochran's Q across hashes was dropped in version 4.4. From version 4.3 the detection and its paired differences are also given at τ_high without rotations |
 
-**Definitions pinned for the hash comparison, steps 17–20** (version 4.3; written when the P1S5 script was built, after the error curves of the full run had been read)
+**Definitions pinned for the hash comparison, steps 17–20** (version 4.3, with step 17b added in version 4.5; written when the P1S5 script was built, after the error curves of the full run had been read)
 
 | Point | Definition |
 | --- | --- |
 | Detection | A copy is flagged if its distance exceeds its hash's own τ_high (*d* > τ_high), so every hash works at the same false-alarm budget; τ_high is held fixed in the bootstrap. Detection rate = 1 − FNR(τ_high) |
 | Flag rate per cell | Share of a cell's usable copies flagged at τ_high: false positives in a benign cell, detection in an editing cell; exact Clopper–Pearson 95% interval |
-| Logistic fit (step 19) | Per edit type, every usable copy one observation: P(flagged) = 1 / (1 + exp(−(b0 + b1 ln *m*))), *m* = the copy's mask share; maximum likelihood; standard errors clustered by original (CR1); Wald test for b1 |
-| Area detected 90% of the time | exp((logit 0.9 − b0) / b1), defined only if b1 > 0, with a bootstrap interval. When it lies outside the observed mask shares of that edit type it is reported as "90% detection not reached within the tested range", not as a number |
 | Edit types compared (step 19) | For each target area, the originals with a usable copy of all three edit types; descriptive only below 400 originals |
 | Paired differences (step 20) | Hash A minus hash B on the same bootstrap resamples; p = min(1, 2 (min(#{Δ ≤ 0}, #{Δ ≥ 0}) + 1) / (B + 1)), so the smallest possible p with 2,000 resamples is 2/2001; Holm over the 6 pairs, separately for detection and for AUC |
 | McNemar (step 20) | Per cell and pair of hashes, exact two-sided binomial test on the discordant copies; Holm over the 6 pairs within the cell |
-| Cochran's Q (step 20) | Per cell, across the four hashes, 3 degrees of freedom; also Holm-adjusted over the cells |
-| τ_high without rotations | The smallest *t* with FPR(*t*) ≤ 5%, the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°; FNR unchanged. At it: the FPR over all 24 benign cells and over the 21, detection, the flag rate per cell (rotation cells included) and the paired detection differences. A second reference next to τ_high, not a replacement: the benign catalogue and τ_high are unchanged, and Cochran's Q, McNemar and the logistic fit stay at τ_high |
+| τ(α), step 17b (version 4.5) | For each α of the grid 1, 2, 5, 10, 20, 30, 40 and 50%: the smallest *t* with FPR(*t*) ≤ α (ties to the smallest *t*, tolerance 10⁻¹²), the rule of τ_high at another α. Two views of the FPR: the equal-weight mean over the 24 benign cells, and over the 21 other than rotate 1°, 2° and 5°; FNR(*t*) is the same in both. τ(α) is held fixed in the bootstrap, as τ_high is in step 20. At α = 5% the two views give τ_high and τ_high without rotations, and the run stops if any number there differs from step 20's |
+| Scopes of step 17b (version 4.5) | All edits (the equal-weight mean over the 15 editing cells) and, per edit type, splice, removal and copy-move (the equal-weight mean over its 5 cells). The per-type scopes are unpaired and descriptive: removal and copy-move exist for a non-random part of the originals, so no statement that one edit type is easier than another rests on them |
+| Floor, step 17b (version 4.5) | FNR(0): the share of edits whose hash does not change at all, which no threshold can catch. FPR(0): the false-alarm rate at *t* = 0; for every α ≥ FPR(0), τ(α) = 0 and the FNR stops falling |
+| Paired differences at α, step 17b (version 4.5) | Hash A minus hash B in detection at the same α, view and scope, on step 4's resamples; p-value and Holm as in step 20 (Holm over the 6 pairs, within each view, α and scope). The 8 values of α and the 4 scopes are read side by side and are not one family of tests; α = 5% is the reference |
+| τ_high without rotations | The smallest *t* with FPR(*t*) ≤ 5%, the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°; FNR unchanged. At it: the FPR over all 24 benign cells and over the 21, detection, the flag rate per cell (rotation cells included) and the paired detection differences. A second reference next to τ_high, not a replacement: the benign catalogue and τ_high are unchanged, and McNemar stays at τ_high |
 
 **Comparisons between edit types are paired:** they use only originals that have both copies being compared, because removal (and copy-move at 20%) exists only for a non-random subset of originals.
 
@@ -375,7 +379,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | not yet run | 9b | 17, offline |
 | P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | not yet run | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
 | P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | not yet run | 11c, 11d | 22, offline |
-| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations | not yet run | 17, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), offline |
+| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit | `8f624bc` (1.2.0) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
@@ -416,8 +420,9 @@ python3 P1S5_Analysis_P2_Hash_Comparison/analysis_p2_hash_comparison.py --in ./h
 | `reference_points.json`, `step11_*` … `step15_*`, `figures/` | 11a, 11b, 12–15 | Summaries, axis ceiling, separation tests, error curves with intervals, reference points, bootstrap, beta-binomial fit, cell check, figures |
 | `step17_error_rates_by_hash.csv`, `figures/step17_*.png` | 17 | FPR and FNR of the four hashes side by side for every *t*, with intervals; the curves; FNR against FPR |
 | `*_without_rotations.csv`, `figures/step17_tau_high_with_without_rotations.png` | 17, 19, 20 | FPR without the rotation cells for every *t*; τ_high without rotations, and at it the FPR, detection, flag rate per cell and paired detection differences; both thresholds per hash as reference lines (P1S5 1.1.0) |
-| `step19_*.csv`, `figures/step19_*.png` | 19 | Share flagged at τ_high per cell; logistic fit of detection on mask share per edit type; the edit types compared on the same originals |
-| `step20_*.csv` | 20 | Detection and AUC per hash; paired differences between hashes (Holm); Cochran's Q and McNemar per cell |
+| `step17b_*.csv`, `figures/step17b_*.png` | 17b | Per hash, view, α of the grid and scope: τ(α), FNR and detection with 95% intervals; the share flagged per editing cell; paired differences between hashes (Holm); the curves for α = 0–95%; the floor FNR(0) and FPR(0) (P1S5 1.2.0) |
+| `step19_*.csv`, `figures/step19_*.png` | 19 | Share flagged at τ_high per cell; the edit types compared on the same originals (the logistic fit written by 1.0.0 and 1.1.0 is not reported, version 4.4) |
+| `step20_*.csv` | 20 | Detection and AUC per hash; paired differences between hashes (Holm); McNemar per cell (Cochran's Q, written by 1.0.0 and 1.1.0, is not reported, version 4.4) |
 
 **Reproducibility rules**
 
@@ -482,6 +487,8 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.5 | 10 Dec 2026 | New step 17b in Analysis P2: the FNR and detection of each hash against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%, in two views of the FPR (24 benign cells; 21 without rotations), for all edits and for splice, removal and copy-move; curves for α = 0–95% are descriptive and tables and tests use the grid only. α = 5% stays the reference, and step 17b at α = 5% must equal step 20. Carried out by P1S5 1.2.0, which also stops computing Cochran's Q and the logistic fit. The α part of the planned parametric study is thereby defined; the β part is not. No parameter, data or earlier result changes |
+| 4.4 | 8 Dec 2026 | Cochran's Q (step 20) and the logistic fit of detection on mask share with its area detected 90% of the time (step 19) are dropped: neither supports a claim of the study. The size of edit detected is read from the flag rate of each editing cell at its five target areas. No parameter, data or earlier result changes |
 | 4.3 | 4 Dec 2026 | Every result at τ_high is also reported at a second reference threshold, τ_high without rotations (the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°), and both thresholds are drawn as reference lines; at τ_high the three rotation cells had used most of the false-alarm budget. The statistical definitions of steps 19 and 20 are written into the protocol. An area detected 90% of the time that lies outside the observed mask shares is reported as not reached within the tested range. No parameter, data or earlier result changes |
 | 4.2 | 3 Dec 2026 | Step 17 becomes the comparison of the four hashes' error rates against the decision distance: false positive and false negative rates side by side, the curves with the axis ceiling, and false negatives against false positives. The two-threshold sweep of the 2,145 (lower, upper) pairs and its map (step 18) are dropped. Steps 17, 19 and 20 are carried out by a new script, P1S5, which reads P1S3, P1S3b and P1S4. In steps 19 and 20 a copy counts as detected when it is flagged at its hash's own τ_high. Q4's image characteristics come from a separate step. No parameter, data or earlier result changes |
 | 4.1 | 2 Dec 2026 | Analysis P1 is the axis ceiling (step 11a): the measured distance between unrelated photographs per hash, reported with the theoretical 32 bits and drawn as reference lines on the plots of copy distances; it does not answer P0 or Q1–Q4. The error curves (steps 11b–15) move to Analysis P2, now "error curves and hash comparison"; step numbers kept, step 11 split into 11a and 11b. New table per original (P1S4 2.1.0). New step 11c in Analysis P2: benign transformation analysis (script P1S4b), with each benign copy's distance to the pinned photograph as a new descriptive measurement. New step 11d: the same table for the 15 editing cells, with each copy's measured mask share; copies not made show n/a (P1S4b 1.1.0). No parameter, data or result changes |
@@ -497,5 +504,5 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 - [x] Visual inspection of 50 contact sheets (step 7).
 - [x] Full run of steps 3–10 on 2,000 originals (section 8).
 - [ ] Pinned reference photograph (step 9b), Analysis P1, axis ceiling (step 11a), and the error curves of Analysis P2 (steps 11b–15), and the benign and content-altering transformation analyses (steps 11c and 11d): scripts written and tested; to be run.
-- [ ] Analysis P2, hash comparison: script P1S5 (steps 17, 19 and 20; version 1.1.0 adds τ_high without rotations) written and tested; to be run. Q4's image characteristics: a separate step, to be written.
-- [ ] A later study varying the 5% reference rates.
+- [ ] Analysis P2, hash comparison: script P1S5 (steps 17, 17b, 19 and 20; 1.2.0 adds step 17b) written, tested and run on 2,000 originals. Q4's image characteristics: a separate step, to be written.
+- [ ] The β part of the study varying the reference rates (the α part is step 17b).
