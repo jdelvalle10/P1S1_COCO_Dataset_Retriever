@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.5 · 10 December 2026 · Jose Luis del Valle
+Version 4.6 · 10 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -379,7 +379,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | `cd5ee44` | 9b | 17, offline |
 | P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | `08eb669` (2.0.1, run 1 December 2026); 2.1.0 merged as `c986977`, run 2 December 2026 from `ae8a191` | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
 | P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | `13ee332` (1.0.0); 1.1.0 merged as `c3cbefc`, run 2 December 2026 from `ade3b84` | 11c, 11d | 22, offline |
-| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit | `8f624bc` (1.2.0) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
+| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit; 1.3.0 draws β as a reference in the FNR figures | `8f624bc` (1.2.0); `fa307cb` (1.3.0, pull request #4, not yet merged) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
@@ -487,6 +487,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.6 | 10 Dec 2026 | The figures of the FNR draw β = 5% (the target of τ_low) as a horizontal reference line, mark FNR(0), the lowest FNR any threshold gives, and state τ_low, or that it is undefined. On the 1 December data τ_low is undefined for all four hashes (FNR(0) = 8.3, 23.4, 31.1 and 13.6% for pHash, aHash, wHash and dHash), so no vertical τ_low line exists. Carried out by P1S5 1.3.0, figures only: every table is identical to 1.2.0. β stays 5%; no parameter, data or earlier result changes |
 | 4.5 | 10 Dec 2026 | New step 17b in Analysis P2: the FNR and detection of each hash against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%, in two views of the FPR (24 benign cells; 21 without rotations), for all edits and for splice, removal and copy-move; curves for α = 0–95% are descriptive and tables and tests use the grid only. α = 5% stays the reference, and step 17b at α = 5% must equal step 20. Carried out by P1S5 1.2.0, which also stops computing Cochran's Q and the logistic fit. The α part of the planned parametric study is thereby defined; the β part is not. No parameter, data or earlier result changes |
 | 4.4 | 8 Dec 2026 | Cochran's Q (step 20) and the logistic fit of detection on mask share with its area detected 90% of the time (step 19) are dropped: neither supports a claim of the study. The size of edit detected is read from the flag rate of each editing cell at its five target areas. No parameter, data or earlier result changes |
 | 4.3 | 4 Dec 2026 | Every result at τ_high is also reported at a second reference threshold, τ_high without rotations (the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°), and both thresholds are drawn as reference lines; at τ_high the three rotation cells had used most of the false-alarm budget. The statistical definitions of steps 19 and 20 are written into the protocol. An area detected 90% of the time that lies outside the observed mask shares is reported as not reached within the tested range. No parameter, data or earlier result changes |

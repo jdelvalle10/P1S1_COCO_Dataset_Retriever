@@ -16,7 +16,7 @@ script (step 3); the protocol is the single source of truth for everything else.
 ## Where this script sits in the experiment
 
 P1S1 carries out step 3: it selects the 2,000 originals that the later steps copy, hash and analyse.
-Each script reads only the output of the scripts before it (protocol v4.5, 10 December 2026).
+Each script reads only the output of the scripts before it (protocol v4.6, 10 December 2026).
 
 ```mermaid
 flowchart TB
