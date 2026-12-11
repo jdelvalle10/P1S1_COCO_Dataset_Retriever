@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.7 · 11 December 2026 · Jose Luis del Valle
+Version 4.8 · 11 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -123,8 +123,8 @@ P0 and Q1–Q4 are answered by Analysis P2 and the report (step 21). Analysis P1
 | Code | Question |
 | --- | --- |
 | P0 | Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations? This is not guaranteed: the distance measures global perceptual change, not semantic change. The experiment measures how much the two kinds of distance overlap, for each hash and each kind of change. |
-| Q1 | Which hash tolerates benign transformations best? |
-| Q2 | Which hash detects content-altering edits best? |
+| Q1 | Which hash detects content-altering edits best? |
+| Q2 | Which hash tolerates benign transformations best? |
 | Q3 | Which hash offers the best operating point overall, taking all benign and all editing types together? |
 | Q4 | Exploratory: which image characteristics make detection harder? |
 
@@ -174,7 +174,7 @@ These statements apply to every result of the experiment.
 | Distance | Hamming distance, counted in bits (0–64) |
 | Data set | All 2,000 originals for every analysis. A 1,000 / 1,000 grouping made in step 4 keeps splice donors and reference pairs within a group; it takes no part in any result |
 | Error measures | Per hash, for *t* = 0–64 bits with the rule "flag as altered if *d* > *t*": false positive rate, false negative rate, balanced error rate |
-| Reference points | τ_high and τ_low at 5%; equal-error point; minimum balanced error |
+| Reference points | τ_high at 5% in two co-primary regimes (version 4.8): rotations accepted (false positive rate over the 24 benign cells) and rotations excluded (over the 21 cells other than rotate 1°, 2° and 5°); τ_low at 5%; equal-error point; minimum balanced error |
 | Axis ceiling | 32 bits (theoretical); 2,000 pairs of unrelated photographs; one pinned real photograph (illustrative). The product of Analysis P1 |
 | Analysis P1: axis ceiling | The measured distance between unrelated photographs per hash, next to the theoretical 32 bits (step 11a) |
 | Analysis P2: error curves and hash comparison | Distributions of copy distances, separation (P0), error curves, reference points, uncertainty, benign and content-altering transformations per original (steps 11c and 11d), cell check (steps 11b–15); the four hashes' error rates against *t* side by side, the FNR against the false-alarm budget α (step 17b), breakdowns, hash comparison (steps 17, 17b, 19 and 20) |
@@ -299,7 +299,7 @@ wHash's `image_scale` is fixed at 128: the library default follows each image's 
 
 ## 7. Analysis
 
-Every analysis uses all 2,000 originals, and every bootstrap resamples whole originals (2,000 resamples). No held-out validation is used in this version. The 5% reference rates (α for false positives, β for false negatives) define two of the reference points. A study of how the results change with them is planned: its α part is step 17b (version 4.5), with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%; its β part is not started.
+Every analysis uses all 2,000 originals, and every bootstrap resamples whole originals (2,000 resamples). No held-out validation is used in this version. The 5% reference rates (α for false positives, β for false negatives) define two of the reference points. A study of how the results change with them is planned: its α part is step 17b (version 4.5), with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%; its β part is not started. From version 4.8 every result at τ_high is reported in two co-primary regimes, side by side: rotations accepted (τ_high, false positive rate over the 24 benign cells) and rotations excluded (τ_high without rotations, over the 21 cells other than rotate 1°, 2° and 5°). The second was defined after the results of the full run had been read; it is descriptive on these 2,000 originals.
 
 **Error measures** (per hash; positive = altered copy; rule: flag as altered if *d* > *t*; *t* = 0, 1, …, 64 bits)
 
@@ -372,7 +372,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | Scopes of step 17b (version 4.5) | All edits (the equal-weight mean over the 15 editing cells) and, per edit type, splice, removal and copy-move (the equal-weight mean over its 5 cells). The per-type scopes are unpaired and descriptive: removal and copy-move exist for a non-random part of the originals, so no statement that one edit type is easier than another rests on them |
 | Floor, step 17b (version 4.5) | FNR(0): the share of edits whose hash does not change at all, which no threshold can catch. FPR(0): the false-alarm rate at *t* = 0; for every α ≥ FPR(0), τ(α) = 0 and the FNR stops falling |
 | Paired differences at α, step 17b (version 4.5) | Hash A minus hash B in detection at the same α, view and scope, on step 4's resamples; p-value and Holm as in step 20 (Holm over the 6 pairs, within each view, α and scope). The 8 values of α and the 4 scopes are read side by side and are not one family of tests; α = 5% is the reference |
-| τ_high without rotations | The smallest *t* with FPR(*t*) ≤ 5%, the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°; FNR unchanged. At it: the FPR over all 24 benign cells and over the 21, detection, the flag rate per cell (rotation cells included) and the paired detection differences. A second reference next to τ_high, not a replacement: the benign catalogue and τ_high are unchanged, and McNemar stays at τ_high |
+| τ_high without rotations | The smallest *t* with FPR(*t*) ≤ 5%, the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°; FNR unchanged. At it: the FPR over all 24 benign cells and over the 21, detection, the flag rate per cell (rotation cells included) and the paired detection differences. From version 4.8 co-primary with τ_high (rotations excluded next to rotations accepted): every summary reports both side by side. The benign catalogue and τ_high are unchanged, and McNemar stays at τ_high |
 
 **Comparisons between edit types are paired:** they use only originals that have both copies being compared, because removal (and copy-move at 20%) exists only for a non-random subset of originals.
 
@@ -494,7 +494,8 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 4.7 | 11 Dec 2026 | P0 is reworded so that the question names the content-altering edits first: "Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations?" The claim of the work is the detection of edits, not the reduction of false alarms, and a false negative costs more than a false positive. Editorial change: P0 was approved on 29 Oct 2026 and is reworded after the 1 Dec data were read, so it is logged; no parameter, data, analysis or result changes, and the tests of step 12 (Wilcoxon, AUC) are symmetric in the two classes |
+| 4.8 | 11 Dec 2026 | Two regimes are reported as co-primary results for every hash: rotations accepted, with τ_high over the 24 benign cells, and rotations excluded, with τ_high over the 21 cells other than rotate 1°, 2° and 5°. The second, introduced in version 4.3 as a second reference, becomes co-primary: every summary, table and conclusion gives both side by side. At τ_high the three rotation cells use 92–99.5% of the false-alarm budget; without rotations pHash leaves 24.8% of edits undetected against 50.0–54.7% for the other three (61.7% against 68.5–71.0% with rotations). A system that normalises orientation, or does not accept rotated inputs, operates in the second regime. Decided after the results had been read, on the same 2,000 originals: descriptive, not validated. Definitions, the benign catalogue, τ_high and every earlier result are unchanged; P1S5 1.3.0 already computes both regimes, so no code changes |
+| 4.7 | 11 Dec 2026 | P0 is reworded so that the question names the content-altering edits first: "Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations?" For the same reason Q1 and Q2 exchange places: Q1 is now "Which hash detects content-altering edits best?" and Q2 "Which hash tolerates benign transformations best?"; no question is added, dropped or reworded. The claim of the work is the detection of edits, not the reduction of false alarms, and a false negative costs more than a false positive. Editorial change: P0 was approved on 29 Oct 2026 and is reworded after the 1 Dec data were read, so it is logged; no parameter, data, analysis or result changes, and the tests of step 12 (Wilcoxon, AUC) are symmetric in the two classes |
 | 4.6 | 10 Dec 2026 | The figures of the FNR draw β = 5% (the target of τ_low) as a horizontal reference line, mark FNR(0), the lowest FNR any threshold gives, and state τ_low, or that it is undefined. On the 1 December data τ_low is undefined for all four hashes (FNR(0) = 8.3, 23.4, 31.1 and 13.6% for pHash, aHash, wHash and dHash), so no vertical τ_low line exists. Carried out by P1S5 1.3.0, figures only: every table is identical to 1.2.0. β stays 5%; no parameter, data or earlier result changes. The step diagram (here and in each repository's README) is redrawn with every step named by what it does instead of by script code, and without the steps not used (16) or dropped (18); documentation only |
 | 4.5 | 10 Dec 2026 | New step 17b in Analysis P2: the FNR and detection of each hash against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%, in two views of the FPR (24 benign cells; 21 without rotations), for all edits and for splice, removal and copy-move; curves for α = 0–95% are descriptive and tables and tests use the grid only. α = 5% stays the reference, and step 17b at α = 5% must equal step 20. Carried out by P1S5 1.2.0, which also stops computing Cochran's Q and the logistic fit. The α part of the planned parametric study is thereby defined; the β part is not. No parameter, data or earlier result changes |
 | 4.4 | 8 Dec 2026 | Cochran's Q (step 20) and the logistic fit of detection on mask share with its area detected 90% of the time (step 19) are dropped: neither supports a claim of the study. The size of edit detected is read from the flag rate of each editing cell at its five target areas. No parameter, data or earlier result changes |
