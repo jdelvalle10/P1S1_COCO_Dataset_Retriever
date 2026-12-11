@@ -46,7 +46,7 @@ For each of the four hashes the experiment reports how well it tolerates benign 
 
 ### Overview of the steps
 
-The experiment has 21 steps in six groups, plus step 9b. The scripts published so far carry out steps 3 to 15.
+The experiment has 21 steps, plus 9b, 11a–11d and 17b, drawn in seven groups. The scripts published so far carry out steps 3 to 20, except step 16 (not used), step 18 (dropped in version 4.2) and the Q4 part of step 19; Q4's image characteristics, the β part of the parametric study and step 21 are not started.
 
 ![Steps of the experiment](docs/step_diagram.png)
 
@@ -147,7 +147,7 @@ Each step group is carried out by one script that reads only the output of the s
 | 15 | Cell check: error share per cell | P1S4 | Written, tested, run on 2,000 originals (1 December 2026) |
 | 16 | Held-out validation | — | Not used in this version |
 | 17 | Error rates against *t*, the four hashes together: false positive and false negative rates side by side; the curves with the axis ceiling; false negatives against false positives; both reference thresholds, τ_high and τ_high without rotations | P1S5 | Written, tested, run on 2,000 originals |
-| 17b | FNR against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%: the threshold τ(α), and the FNR and detection of all edits and of each edit type, in two views (24 benign cells; 21 without rotations), per cell, paired differences, and the floor FNR(0) and FPR(0) (version 4.5) | P1S5 | Written (1.2.0), 39 offline tests; run on 2,000 originals |
+| 17b | FNR against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%: the threshold τ(α), and the FNR and detection of all edits and of each edit type, in two views (24 benign cells; 21 without rotations), per cell, paired differences, and the floor FNR(0) and FPR(0) (version 4.5) | P1S5 | Written (1.2.0; figures redrawn in 1.3.0, 40 offline tests); run on 2,000 originals |
 | 18 | Map of the two-threshold sweep | — | Dropped in version 4.2, with the sweep |
 | 19 | Break down by edit type and mask area, by benign cell; image characteristics (Q4), computed by a separate step | P1S5 (Q4: a separate step) | Written and tested without Q4; run on 2,000 originals (Q4 not yet) |
 | 20 | Compare the hashes (paired) | P1S5 | Written, tested, run on 2,000 originals |
@@ -322,7 +322,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | `cd5ee44` | 9b | 17, offline |
 | P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | `08eb669` (2.0.1, run 1 December 2026); 2.1.0 merged as `c986977`, run 2 December 2026 from `ae8a191` | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
 | P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | `13ee332` (1.0.0); 1.1.0 merged as `c3cbefc`, run 2 December 2026 from `ade3b84` | 11c, 11d | 22, offline |
-| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit; 1.3.0 draws β as a reference in the FNR figures | `8f624bc` (1.2.0); `fa307cb` (1.3.0, pull request #4, not yet merged) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
+| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit; 1.3.0 draws β as a reference in the FNR figures | `8f624bc` (1.2.0); `fa307cb` (1.3.0, pull request #4, merged as `4f6a3ef`) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
