@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.6 · 10 December 2026 · Jose Luis del Valle
+Version 4.7 · 11 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -122,7 +122,7 @@ P0 and Q1–Q4 are answered by Analysis P2 and the report (step 21). Analysis P1
 
 | Code | Question |
 | --- | --- |
-| P0 | Can the normalized Hamming distance between perceptual hashes distinguish benign transformations from edits that change the content? This is not guaranteed: the distance measures global perceptual change, not semantic change. The experiment measures how much the two kinds of distance overlap, for each hash and each kind of change. |
+| P0 | Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations? This is not guaranteed: the distance measures global perceptual change, not semantic change. The experiment measures how much the two kinds of distance overlap, for each hash and each kind of change. |
 | Q1 | Which hash tolerates benign transformations best? |
 | Q2 | Which hash detects content-altering edits best? |
 | Q3 | Which hash offers the best operating point overall, taking all benign and all editing types together? |
@@ -494,6 +494,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.7 | 11 Dec 2026 | P0 is reworded so that the question names the content-altering edits first: "Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations?" The claim of the work is the detection of edits, not the reduction of false alarms, and a false negative costs more than a false positive. Editorial change: P0 was approved on 29 Oct 2026 and is reworded after the 1 Dec data were read, so it is logged; no parameter, data, analysis or result changes, and the tests of step 12 (Wilcoxon, AUC) are symmetric in the two classes |
 | 4.6 | 10 Dec 2026 | The figures of the FNR draw β = 5% (the target of τ_low) as a horizontal reference line, mark FNR(0), the lowest FNR any threshold gives, and state τ_low, or that it is undefined. On the 1 December data τ_low is undefined for all four hashes (FNR(0) = 8.3, 23.4, 31.1 and 13.6% for pHash, aHash, wHash and dHash), so no vertical τ_low line exists. Carried out by P1S5 1.3.0, figures only: every table is identical to 1.2.0. β stays 5%; no parameter, data or earlier result changes. The step diagram (here and in each repository's README) is redrawn with every step named by what it does instead of by script code, and without the steps not used (16) or dropped (18); documentation only |
 | 4.5 | 10 Dec 2026 | New step 17b in Analysis P2: the FNR and detection of each hash against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%, in two views of the FPR (24 benign cells; 21 without rotations), for all edits and for splice, removal and copy-move; curves for α = 0–95% are descriptive and tables and tests use the grid only. α = 5% stays the reference, and step 17b at α = 5% must equal step 20. Carried out by P1S5 1.2.0, which also stops computing Cochran's Q and the logistic fit. The α part of the planned parametric study is thereby defined; the β part is not. No parameter, data or earlier result changes |
 | 4.4 | 8 Dec 2026 | Cochran's Q (step 20) and the logistic fit of detection on mask share with its area detected 90% of the time (step 19) are dropped: neither supports a claim of the study. The size of edit detected is read from the flag rate of each editing cell at its five target areas. No parameter, data or earlier result changes |
