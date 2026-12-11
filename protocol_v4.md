@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.8 · 11 December 2026 · Jose Luis del Valle
+Version 4.9 · 11 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -48,73 +48,9 @@ For each of the four hashes the experiment reports how well it tolerates benign 
 
 The experiment has 21 steps in six groups, plus step 9b. The scripts published so far carry out steps 3 to 15.
 
-```mermaid
-flowchart TB
-  subgraph G0["Fix the protocol"]
-    direction LR
-    S1["<b>1. Criteria table</b><br/>literature, document"]
-    S2["<b>2. Pre-register protocol</b><br/>document"]
-    S1 --> S2
-  end
-  subgraph G1["Build the dataset"]
-    direction LR
-    S3["<b>3. Originals</b><br/>2,000 COCO images"]
-    S4["<b>4. Partition</b><br/>1,000 / 1,000 groups"]
-    S5["<b>5. Catalogues</b><br/>24 benign + 15 altering"]
-    S6["<b>6. Copies</b><br/>generate and store all"]
-    S7["<b>7. Visual QA</b><br/>contact sheets"]
-    S3 --> S4 --> S5 --> S6 --> S7
-  end
-  subgraph G2["Hash and measure"]
-    direction LR
-    S8["<b>8. Hashing</b><br/>aHash, dHash, pHash, wHash"]
-    S9["<b>9. Distances</b><br/>copy to original, unrelated pairs"]
-    S10["<b>10. Checks</b><br/>sanity checks, counts per cell"]
-    S9b["<b>9b. Pinned photo</b><br/>distance to every original"]
-    S8 --> S9 --> S10 --> S9b
-  end
-  subgraph G3["Ceiling, distances, separation"]
-    direction LR
-    S11["<b>11a. Ceiling</b><br/>axis ceiling, 32 bits"]
-    S11b["<b>11b. Describe</b><br/>copy distances"]
-    S11c["<b>11c. Benign</b><br/>per original: hashes, distances"]
-    S11d["<b>11d. Altering</b><br/>same, plus mask share"]
-    S12["<b>12. Separation</b><br/>Wilcoxon, AUC"]
-    S11 --> S11b --> S11c --> S11d --> S12
-  end
-  subgraph G4["Error curves"]
-    direction LR
-    S13["<b>13. Curves</b><br/>FPR, FNR, BER"]
-    S14["<b>14. Intervals</b><br/>bootstrap, beta-binomial"]
-    S15["<b>15. Cell check</b><br/>check each cell"]
-    S17["<b>17. Error vs t</b><br/>four hashes, τ_high"]
-    S17b["<b>17b. FNR vs α</b><br/>false-alarm budget"]
-    S13 --> S14 --> S15 --> S17 --> S17b
-  end
-  subgraph G5["Break down and compare"]
-    direction LR
-    S19["<b>19. Breakdown</b><br/>by edit, area, cell"]
-    S20["<b>20. Compare</b><br/>hashes, paired"]
-    S19 --> S20
-  end
-  subgraph G6["Still to do"]
-    direction LR
-    SQ4["<b>Q4 features</b><br/>image characteristics"]
-    SB["<b>β study</b><br/>vary β (τ_low)"]
-    S21["<b>21. Report</b><br/>per hash"]
-    SQ4 ~~~ SB ~~~ S21
-  end
-  G0 --> G1 --> G2 --> G3 --> G4 --> G5 --> G6
-  classDef this fill:#0b5cad,stroke:#0b5cad,color:#ffffff,stroke-width:3px
-  classDef other fill:#cfe3f7,stroke:#0b5cad,color:#0b2a4a
-  classDef manual fill:#eeeeee,stroke:#888888,color:#333333
-  classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
-  class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S11d,S12,S13,S14,S15,S17,S17b,S19,S20 other
-  class S1,S2 manual
-  class SQ4,SB,S21 pending
-```
+![Steps of the experiment](docs/step_diagram.png)
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 17b, 19 and 20). Step 18 was dropped in version 4.2. **Grey:** protocol documents, not scripts. **Dashed:** steps not started yet.
+**Scripts** (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 17b, 19 and 20). Step 4 (grouping for splice donors) is not drawn; it takes no part in any result. Steps 16 (not used) and 18 (dropped in protocol v4.2) are not drawn. Each box names the step by what it does; the script codes are in this list. **Teal:** built and run. **Dashed grey:** not started yet.
 
 ## 1. Research questions
 
@@ -354,10 +290,10 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 
 | 16. Validate | Not used in this version |
 | 17. Error rates against *t*, four hashes | FPR and FNR for *t* = 0–64, with the definitions and bootstrap intervals of step 13, for the four hashes side by side: one table (one row per *t*), one figure of the curves (with each hash's τ_high, the 5% line and the axis ceiling), and one figure of FNR against FPR (one curve per hash), which compares the hashes at equal false-alarm levels. From version 4.3 the figures also mark τ_high without rotations, and a figure per hash draws FPR with and without the rotation cells, FNR and both thresholds as reference lines |
-| 17b. FNR against the false-alarm budget α (version 4.5) | α in the grid 1, 2, 5, 10, 20, 30, 40 and 50%, fixed before the step was run. For each α, τ(α) = the smallest *t* with FPR(*t*) ≤ α, the FPR taken over all 24 benign cells and over the 21 cells without rotations. At each τ(α): FNR and detection (1 − FNR) of all edits and of each edit type (splice, removal, copy-move: equal-weight mean of its 5 cells), with 95% bootstrap intervals (τ(α) held fixed); the share flagged per cell with exact intervals; the paired differences between the hashes (Holm over the 6 pairs); the floor FNR(0) and FPR(0). Curves for α = 0–95% in steps of 0.1% are drawn from the same definitions, one figure per scope. At α = 5% every result must equal step 20's. Detection and FNR are the headline; FPR is reported with them as their cost |
+| 17b. FNR against the false-alarm budget α (version 4.5) | α in the grid 1, 2, 5, 10, 20, 30, 40 and 50%, fixed before the step was run. For each α, τ(α) = the smallest *t* with FPR(*t*) ≤ α, the FPR taken over all 24 benign cells and over the 21 cells without rotations. At each τ(α): FNR and detection (1 − FNR) of all edits and of each edit type (splice, removal, copy-move: equal-weight mean of its 5 cells), with 95% bootstrap intervals (τ(α) held fixed); the share flagged per cell with exact intervals; the paired differences between the hashes (Holm over the 6 pairs); the floor FNR(0) and FPR(0). Curves for α = 0–95% in steps of 0.1% are drawn from the same definitions, one figure per scope. At α = 5% every result must equal step 20's. Detection and FNR are the headline; FPR is reported with them as their cost. From version 4.9 the comparison of the hashes rests on these curves and their paired differences over the whole grid, in both views; α = 5% (step 20) is one reading of them and stays the reference |
 | 18. Map | Dropped in version 4.2, with the two-threshold sweep of the 2,145 (lower, upper) pairs; the FNR-against-FPR figure of step 17 shows the trade-off between the two errors |
 | 19. Break down | Detection by edit type and **mask area**, read from the flag rate of each editing cell at its five target areas (a logistic fit of detection on the mask share, and the area detected 90% of the time, were dropped in version 4.4); false positives by benign cell. A copy counts as detected when its distance exceeds its hash's own τ_high, so the hashes are compared at the same false-alarm budget; the flag rates per cell are also given at τ_high without rotations (version 4.3); the three edit types are also compared on the originals that have all three copies. Q4: logistic regression of each outcome on image characteristics (object count, largest-object share, Canny edge density, grey-level entropy, mean luminance, RMS contrast), standard errors clustered by original, Holm correction; exploratory; the image characteristics are computed by a separate step |
-| 20. Compare hashes | Paired, since the same originals go through every hash: paired bootstrap of differences in detection at each hash's τ_high and in AUC (Holm over 6 pairs); per cell, McNemar per pair (Holm); Cochran's Q across hashes was dropped in version 4.4. From version 4.3 the detection and its paired differences are also given at τ_high without rotations |
+| 20. Compare hashes | Paired, since the same originals go through every hash: paired bootstrap of differences in detection at each hash's τ_high and in AUC (Holm over 6 pairs); per cell, McNemar per pair (Holm); Cochran's Q across hashes was dropped in version 4.4. From version 4.3 the detection and its paired differences are also given at τ_high without rotations. From version 4.9 a ranking of the hashes is stated only where it holds across the α grid of step 17b; a ranking found at α = 5% alone is reported as such |
 
 **Definitions pinned for the hash comparison, steps 17–20** (version 4.3, with step 17b added in version 4.5; written when the P1S5 script was built, after the error curves of the full run had been read)
 
@@ -494,6 +430,7 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.9 | 11 Dec 2026 | The comparison of the hashes rests on the FNR against the false-alarm budget α (step 17b), over the whole grid of 1, 2, 5, 10, 20, 30, 40 and 50% and in both regimes (24 benign cells; 21 without rotations), with the paired differences between the hashes (Holm over the 6 pairs). α = 5% (τ_high, step 20) stays the reference and is one reading of these curves. A ranking is stated only where it holds across the grid. Reason: distances are whole bits, so τ_high does not spend the same budget for every hash (without rotations pHash uses 4.52% and wHash 1.65%). On the 1 December data pHash detects significantly more edits than each other hash at every α without rotations (24 of 24 comparisons) and in 22 of 24 with rotations (no difference from aHash at 2%; aHash ahead by 1.4 points at 30%). Text only: step 17b already computes everything (P1S5 1.3.0); no parameter, data, code or earlier result changes |
 | 4.8 | 11 Dec 2026 | Two regimes are reported as co-primary results for every hash: rotations accepted, with τ_high over the 24 benign cells, and rotations excluded, with τ_high over the 21 cells other than rotate 1°, 2° and 5°. The second, introduced in version 4.3 as a second reference, becomes co-primary: every summary, table and conclusion gives both side by side. At τ_high the three rotation cells use 92–99.5% of the false-alarm budget; without rotations pHash leaves 24.8% of edits undetected against 50.0–54.7% for the other three (61.7% against 68.5–71.0% with rotations). A system that normalises orientation, or does not accept rotated inputs, operates in the second regime. Decided after the results had been read, on the same 2,000 originals: descriptive, not validated. Definitions, the benign catalogue, τ_high and every earlier result are unchanged; P1S5 1.3.0 already computes both regimes, so no code changes |
 | 4.7 | 11 Dec 2026 | P0 is reworded so that the question names the content-altering edits first: "Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations?" For the same reason Q1 and Q2 exchange places: Q1 is now "Which hash detects content-altering edits best?" and Q2 "Which hash tolerates benign transformations best?"; no question is added, dropped or reworded. The claim of the work is the detection of edits, not the reduction of false alarms, and a false negative costs more than a false positive. Editorial change: P0 was approved on 29 Oct 2026 and is reworded after the 1 Dec data were read, so it is logged; no parameter, data, analysis or result changes, and the tests of step 12 (Wilcoxon, AUC) are symmetric in the two classes |
 | 4.6 | 10 Dec 2026 | The figures of the FNR draw β = 5% (the target of τ_low) as a horizontal reference line, mark FNR(0), the lowest FNR any threshold gives, and state τ_low, or that it is undefined. On the 1 December data τ_low is undefined for all four hashes (FNR(0) = 8.3, 23.4, 31.1 and 13.6% for pHash, aHash, wHash and dHash), so no vertical τ_low line exists. Carried out by P1S5 1.3.0, figures only: every table is identical to 1.2.0. β stays 5%; no parameter, data or earlier result changes. The step diagram (here and in each repository's README) is redrawn with every step named by what it does instead of by script code, and without the steps not used (16) or dropped (18); documentation only |
