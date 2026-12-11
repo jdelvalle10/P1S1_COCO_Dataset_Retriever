@@ -1,6 +1,6 @@
 # Distance vs. Accuracy of Perceptual Hashes: Experiment Protocol
 
-Version 4.5 · 10 December 2026 · Jose Luis del Valle
+Version 4.7 · 11 December 2026 · Jose Luis del Valle
 
 ## Introduction
 
@@ -50,64 +50,71 @@ The experiment has 21 steps in six groups, plus step 9b. The scripts published s
 
 ```mermaid
 flowchart TB
-  subgraph A["A. Fix the protocol before any data exists"]
+  subgraph G0["Fix the protocol"]
     direction LR
-    S1["1. Criteria table from the literature<br/><i>document</i>"]
-    S2["2. Pre-register the protocol<br/><i>document</i>"]
+    S1["<b>1. Criteria table</b><br/>literature, document"]
+    S2["<b>2. Pre-register protocol</b><br/>document"]
     S1 --> S2
   end
-  subgraph B["B. Build the dataset"]
+  subgraph G1["Build the dataset"]
     direction LR
-    S3["3. Select 2,000 originals<br/>from COCO train + val<br/><b>P1S1</b>"]
-    S4["4. Partition 1,000 / 1,000<br/><i>keeps splice donors and<br/>reference pairs within a group</i><br/><b>P1S2</b>"]
-    S5["5. Catalogues<br/>24 benign + 15 altering cells<br/><b>P1S2</b>"]
-    S6["6. Generate and store<br/>every copy<br/><b>P1S2</b>"]
-    S7["7. Visual QA<br/>contact sheets<br/><b>P1S2</b><br/><i>sheets made by P1S2;<br/>inspection by the researcher</i>"]
+    S3["<b>3. Originals</b><br/>2,000 COCO images"]
+    S4["<b>4. Partition</b><br/>1,000 / 1,000 groups"]
+    S5["<b>5. Catalogues</b><br/>24 benign + 15 altering"]
+    S6["<b>6. Copies</b><br/>generate and store all"]
+    S7["<b>7. Visual QA</b><br/>contact sheets"]
     S3 --> S4 --> S5 --> S6 --> S7
   end
-  subgraph C["C. Hash and measure"]
+  subgraph G2["Hash and measure"]
     direction LR
-    S8["8. Hash: aHash, dHash,<br/>pHash, wHash<br/><b>P1S3</b>"]
-    S9["9. Distances to the original<br/>and unrelated pairs<br/><b>P1S3</b>"]
-    S10["10. Sanity checks<br/>and counts per cell<br/><b>P1S3</b>"]
-    S9b["9b. Pinned photograph:<br/>distance to every original<br/><b>P1S3b</b>"]
+    S8["<b>8. Hashing</b><br/>aHash, dHash, pHash, wHash"]
+    S9["<b>9. Distances</b><br/>copy to original, unrelated pairs"]
+    S10["<b>10. Checks</b><br/>sanity checks, counts per cell"]
+    S9b["<b>9b. Pinned photo</b><br/>distance to every original"]
     S8 --> S9 --> S10 --> S9b
   end
-  subgraph D["D. Analysis P1: axis ceiling, all 2,000 originals"]
+  subgraph G3["Ceiling, distances, separation"]
     direction LR
-    S11["11a. Axis ceiling: unrelated pairs,<br/>pinned photograph, 32 bits<br/><b>P1S4</b>"]
+    S11["<b>11a. Ceiling</b><br/>axis ceiling, 32 bits"]
+    S11b["<b>11b. Describe</b><br/>copy distances"]
+    S11c["<b>11c. Benign</b><br/>per original: hashes, distances"]
+    S11d["<b>11d. Altering</b><br/>same, plus mask share"]
+    S12["<b>12. Separation</b><br/>Wilcoxon, AUC"]
+    S11 --> S11b --> S11c --> S11d --> S12
   end
-  subgraph E["E. Analysis P2: error curves and hash comparison, all 2,000 originals"]
+  subgraph G4["Error curves"]
     direction LR
-    S11b["11b. Describe the<br/>copy distances<br/><b>P1S4</b>"]
-    S11c["11c. Benign transformations<br/>per original: hashes, distance<br/>to original and to reference<br/><b>P1S4b</b>"]
-    S11d["11d. Content-altering<br/>transformations per original:<br/>same, plus mask share<br/><b>P1S4b</b>"]
-    S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
-    S13["13. Error curves<br/>FPR, FNR, BER<br/>and reference points<br/><b>P1S4</b>"]
-    S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
-    S15["15. Cell check<br/><b>P1S4</b>"]
-    S16["16. Held-out validation<br/><i>not used for now</i>"]
-    S17["17. Error rates against t,<br/>four hashes together;<br/>FNR against FPR;<br/>τ_high with and<br/>without rotations<br/><b>P1S5</b>"]
-    S17b["17b. FNR against the<br/>false-alarm budget α<br/><b>P1S5</b>"]
-    S19["19. Break down by edit,<br/>area and cell<br/><b>P1S5</b><br/><i>Q4 not yet</i>"]
-    S20["20. Compare hashes<br/>(paired)<br/><b>P1S5</b>"]
-    S11b --> S11c --> S11d --> S12 --> S13 --> S14 --> S15 --> S16 --> S17 --> S17b --> S19 --> S20
+    S13["<b>13. Curves</b><br/>FPR, FNR, BER"]
+    S14["<b>14. Intervals</b><br/>bootstrap, beta-binomial"]
+    S15["<b>15. Cell check</b><br/>check each cell"]
+    S17["<b>17. Error vs t</b><br/>four hashes, τ_high"]
+    S17b["<b>17b. FNR vs α</b><br/>false-alarm budget"]
+    S13 --> S14 --> S15 --> S17 --> S17b
   end
-  subgraph F["F. Report"]
+  subgraph G5["Break down and compare"]
     direction LR
-    S21["21. Report per hash"]
+    S19["<b>19. Breakdown</b><br/>by edit, area, cell"]
+    S20["<b>20. Compare</b><br/>hashes, paired"]
+    S19 --> S20
   end
-  A --> B --> C --> D --> E --> F
+  subgraph G6["Still to do"]
+    direction LR
+    SQ4["<b>Q4 features</b><br/>image characteristics"]
+    SB["<b>β study</b><br/>vary β (τ_low)"]
+    S21["<b>21. Report</b><br/>per hash"]
+    SQ4 ~~~ SB ~~~ S21
+  end
+  G0 --> G1 --> G2 --> G3 --> G4 --> G5 --> G6
   classDef this fill:#0b5cad,stroke:#0b5cad,color:#ffffff,stroke-width:3px
   classDef other fill:#cfe3f7,stroke:#0b5cad,color:#0b2a4a
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
   class S3,S4,S5,S6,S7,S8,S9,S10,S9b,S11,S11b,S11c,S11d,S12,S13,S14,S15,S17,S17b,S19,S20 other
   class S1,S2 manual
-  class S16,S21 pending
+  class SQ4,SB,S21 pending
 ```
 
-**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 17b, 19 and 20). Step 18 was dropped in version 4.2. **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Light blue:** the finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3 · P1S3_Hash_Distances, steps 8–10; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Analysis_P1_Error_curves, steps 11a, 11b and 12–15; P1S4b · P1S4b_Benign_Transformation_Analysis, steps 11c and 11d; P1S5 · P1S5_Analysis_P2_Hash_Comparison, steps 17, 17b, 19 and 20). Step 18 was dropped in version 4.2. **Grey:** protocol documents, not scripts. **Dashed:** steps not started yet.
 
 ## 1. Research questions
 
@@ -115,7 +122,7 @@ P0 and Q1–Q4 are answered by Analysis P2 and the report (step 21). Analysis P1
 
 | Code | Question |
 | --- | --- |
-| P0 | Can the normalized Hamming distance between perceptual hashes distinguish benign transformations from edits that change the content? This is not guaranteed: the distance measures global perceptual change, not semantic change. The experiment measures how much the two kinds of distance overlap, for each hash and each kind of change. |
+| P0 | Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations? This is not guaranteed: the distance measures global perceptual change, not semantic change. The experiment measures how much the two kinds of distance overlap, for each hash and each kind of change. |
 | Q1 | Which hash tolerates benign transformations best? |
 | Q2 | Which hash detects content-altering edits best? |
 | Q3 | Which hash offers the best operating point overall, taking all benign and all editing types together? |
@@ -379,7 +386,7 @@ Each measure is reported for every *t*, pooled with equal weight and per cell, w
 | P1S3b | [P1S3b_Pinned_Reference](https://github.com/jdelvalle10/P1S3b_Pinned_Reference) | 1.0.0 | `cd5ee44` | 9b | 17, offline |
 | P1S4 | [P1S4_Analysis_P1_Error_curves](https://github.com/jdelvalle10/P1S4_Analysis_P1_Error_curves) | 2.0.1; 2.1.0 adds the step-11a table per original | `08eb669` (2.0.1, run 1 December 2026); 2.1.0 merged as `c986977`, run 2 December 2026 from `ae8a191` | 11a, 11b, 12–15 | 40 (2.0.1), 44 (2.1.0), offline |
 | P1S4b | [P1S4b_Benign_Transformation_Analysis](https://github.com/jdelvalle10/P1S4b_Benign_Transformation_Analysis) | 1.1.0 (Python standard library only; 1.0.0 wrote step 11c only) | `13ee332` (1.0.0); 1.1.0 merged as `c3cbefc`, run 2 December 2026 from `ade3b84` | 11c, 11d | 22, offline |
-| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit | `8f624bc` (1.2.0) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
+| P1S5 | [P1S5_Analysis_P2_Hash_Comparison](https://github.com/jdelvalle10/P1S5_Analysis_P2_Hash_Comparison) | 1.0.0; 1.1.0 adds τ_high without rotations; 1.2.0 adds step 17b and stops writing Cochran's Q and the logistic fit; 1.3.0 draws β as a reference in the FNR figures | `8f624bc` (1.2.0); `fa307cb` (1.3.0, pull request #4, not yet merged) | 17, 17b, 19 (without Q4), 20 | 28 (1.0.0), 34 (1.1.0), 39 (1.2.0), offline |
 
 All are open source under the MIT License. Version tags for the commits used in the full run are to be created.
 
@@ -487,6 +494,8 @@ The lower threshold was undefined for all four hashes, mostly because of 1–2% 
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 4.7 | 11 Dec 2026 | P0 is reworded so that the question names the content-altering edits first: "Can the normalized Hamming distance between perceptual hashes distinguish edits that change the content from benign transformations?" The claim of the work is the detection of edits, not the reduction of false alarms, and a false negative costs more than a false positive. Editorial change: P0 was approved on 29 Oct 2026 and is reworded after the 1 Dec data were read, so it is logged; no parameter, data, analysis or result changes, and the tests of step 12 (Wilcoxon, AUC) are symmetric in the two classes |
+| 4.6 | 10 Dec 2026 | The figures of the FNR draw β = 5% (the target of τ_low) as a horizontal reference line, mark FNR(0), the lowest FNR any threshold gives, and state τ_low, or that it is undefined. On the 1 December data τ_low is undefined for all four hashes (FNR(0) = 8.3, 23.4, 31.1 and 13.6% for pHash, aHash, wHash and dHash), so no vertical τ_low line exists. Carried out by P1S5 1.3.0, figures only: every table is identical to 1.2.0. β stays 5%; no parameter, data or earlier result changes. The step diagram (here and in each repository's README) is redrawn with every step named by what it does instead of by script code, and without the steps not used (16) or dropped (18); documentation only |
 | 4.5 | 10 Dec 2026 | New step 17b in Analysis P2: the FNR and detection of each hash against the false-alarm budget α, with α fixed in advance at 1, 2, 5, 10, 20, 30, 40 and 50%, in two views of the FPR (24 benign cells; 21 without rotations), for all edits and for splice, removal and copy-move; curves for α = 0–95% are descriptive and tables and tests use the grid only. α = 5% stays the reference, and step 17b at α = 5% must equal step 20. Carried out by P1S5 1.2.0, which also stops computing Cochran's Q and the logistic fit. The α part of the planned parametric study is thereby defined; the β part is not. No parameter, data or earlier result changes |
 | 4.4 | 8 Dec 2026 | Cochran's Q (step 20) and the logistic fit of detection on mask share with its area detected 90% of the time (step 19) are dropped: neither supports a claim of the study. The size of edit detected is read from the flag rate of each editing cell at its five target areas. No parameter, data or earlier result changes |
 | 4.3 | 4 Dec 2026 | Every result at τ_high is also reported at a second reference threshold, τ_high without rotations (the FPR taken over the 21 benign cells other than rotate 1°, 2° and 5°), and both thresholds are drawn as reference lines; at τ_high the three rotation cells had used most of the false-alarm budget. The statistical definitions of steps 19 and 20 are written into the protocol. An area detected 90% of the time that lies outside the observed mask shares is reported as not reached within the tested range. No parameter, data or earlier result changes |
